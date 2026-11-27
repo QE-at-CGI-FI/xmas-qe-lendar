@@ -15,8 +15,6 @@ export const CONTRIBUTORS: Contributor[] = [
   { name: 'Paula Reponen', title: 'Testing Specialist at CGI' },
 ];
 
-export const STARS = ['⭐', '🌟', '✨', '💫', '🌠'];
-
 /** Fisher–Yates shuffle; returns a new array. */
 export function shuffle<T>(items: readonly T[], random: () => number = Math.random): T[] {
   const result = [...items];

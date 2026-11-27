@@ -34,9 +34,8 @@ export interface Messages {
   notYet: string;
   footer: string;
   whoWeAre: string;
-  whoWeAreTitle: string;
-  whoWeAreIntro: string;
-  mixUsUp: string;
+  /** Title of the contributors view; the season's year is added after it. */
+  buildersTitle: string;
 
   door: (n: number) => string;
   doorLocked: (n: number, date: string) => string;
@@ -84,9 +83,7 @@ const en: Messages = {
   notYet: 'Not yet',
   footer: 'Made with care by CGI Quality Engineering Finland',
   whoWeAre: 'Who we are',
-  whoWeAreTitle: 'Who we are',
-  whoWeAreIntro: 'The people who made this calendar. In random order, and mixed up again every time you look.',
-  mixUsUp: 'Mix us up again',
+  buildersTitle: 'Calendar builders',
 
   door: (n) => `Door ${n}`,
   doorLocked: (n, date) => `Door ${n}, opens ${date} at midnight Finnish time`,
@@ -133,9 +130,7 @@ const fi: Messages = {
   notYet: 'Ei vielä',
   footer: 'Huolella tehnyt CGI Quality Engineering Finland',
   whoWeAre: 'Keitä olemme',
-  whoWeAreTitle: 'Keitä olemme',
-  whoWeAreIntro: 'Tämän kalenterin tekijät. Satunnaisessa järjestyksessä, ja uudelleen sekoitettuna joka kerta kun katsot.',
-  mixUsUp: 'Sekoita meidät uudelleen',
+  buildersTitle: 'Kalenterin rakentajat',
 
   door: (n) => `Luukku ${n}`,
   doorLocked: (n, date) => `Luukku ${n}, aukeaa ${date} keskiyöllä Suomen aikaa`,
@@ -182,9 +177,7 @@ const sv: Messages = {
   notYet: 'Inte än',
   footer: 'Gjord med omsorg av CGI Quality Engineering Finland',
   whoWeAre: 'Vilka vi är',
-  whoWeAreTitle: 'Vilka vi är',
-  whoWeAreIntro: 'Människorna bakom den här kalendern. I slumpmässig ordning, och omblandade varje gång du tittar.',
-  mixUsUp: 'Blanda om oss igen',
+  buildersTitle: 'Kalenderbyggarna',
 
   door: (n) => `Lucka ${n}`,
   doorLocked: (n, date) => `Lucka ${n}, öppnas ${date} vid midnatt finsk tid`,
@@ -231,9 +224,7 @@ const fr: Messages = {
   notYet: 'Pas encore',
   footer: 'Fait avec soin par CGI Quality Engineering Finland',
   whoWeAre: 'Qui sommes-nous',
-  whoWeAreTitle: 'Qui sommes-nous ?',
-  whoWeAreIntro: 'Les personnes derrière ce calendrier, dans un ordre aléatoire, remélangé à chaque fois que vous regardez.',
-  mixUsUp: 'Mélangez-nous encore',
+  buildersTitle: 'Bâtisseurs du calendrier',
 
   door: (n) => `Case ${n}`,
   doorLocked: (n, date) => `Case ${n}, s'ouvre le ${date} à minuit, heure finlandaise`,

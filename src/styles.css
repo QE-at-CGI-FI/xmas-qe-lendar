@@ -905,9 +905,13 @@ h1 {
   margin: 4px 0 0;
 }
 
+.dialog--wide {
+  width: min(960px, calc(100% - 32px));
+}
+
 .contributors {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  grid-template-columns: repeat(auto-fill, minmax(380px, 1fr));
   gap: 10px 20px;
   margin: 16px 0 0;
   padding: 0;
@@ -938,21 +942,6 @@ h1 {
   display: block;
   font-size: 0.85rem;
   color: #4a4f66;
-}
-
-.shuffle {
-  margin-top: 16px;
-  padding: 8px 14px;
-  border: 1px solid #d9d4ef;
-  border-radius: 999px;
-  background: var(--white);
-  color: var(--purple);
-  font-weight: 700;
-  cursor: pointer;
-}
-
-.shuffle:hover {
-  background: #eeeaf8;
 }
 
 .dialog__footer {

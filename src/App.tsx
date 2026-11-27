@@ -129,7 +129,7 @@ export default function App() {
                   setContributorsKey((k) => k + 1);
                   setShowContributors(true);
                 }}>
-                <span aria-hidden="true">⭐</span> {t.whoWeAre}
+                <span aria-hidden="true">✨</span> {t.whoWeAre}
               </button>
             </div>
             <Door {...doorProps(NEW_YEAR_DOOR)} />
