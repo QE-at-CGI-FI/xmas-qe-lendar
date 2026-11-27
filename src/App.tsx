@@ -111,20 +111,6 @@ export default function App() {
                 <span>{t.newYear}</span>
               </p>
               <p className="interlude__text">{t.afterChristmas}</p>
-              <ul className="legend" aria-label={t.legendLabel}>
-                <li>
-                  <span className="swatch swatch--today" /> {t.today}
-                </li>
-                <li>
-                  <span className="swatch swatch--ready" /> {t.readyToOpen}
-                </li>
-                <li>
-                  <span className="swatch swatch--opened" /> {t.openedByYou}
-                </li>
-                <li>
-                  <span className="swatch swatch--locked" /> {t.notYet}
-                </li>
-              </ul>
               <button type="button" className="who-link" onClick={() => {
                   setContributorsKey((k) => k + 1);
                   setShowContributors(true);

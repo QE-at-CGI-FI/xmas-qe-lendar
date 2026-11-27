@@ -532,54 +532,6 @@ h1 {
   }
 }
 
-/* ---------- Legend ---------- */
-
-.legend {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: center;
-  gap: 6px 16px;
-  margin: 12px 0 0;
-  padding: 0;
-  list-style: none;
-  font-size: 0.8rem;
-  color: rgba(255, 255, 255, 0.86);
-}
-
-.legend li {
-  display: flex;
-  align-items: center;
-  gap: 6px;
-}
-
-.swatch {
-  width: 16px;
-  height: 16px;
-  border-radius: 4px;
-  border: 1px solid rgba(255, 255, 255, 0.5);
-}
-
-.swatch--locked {
-  background: rgba(11, 20, 36, 0.5);
-}
-
-.swatch--ready {
-  background:
-    linear-gradient(90deg, transparent 4px, var(--gold) 4px, var(--gold) 7px, transparent 7px),
-    linear-gradient(180deg, transparent 4px, var(--gold) 4px, var(--gold) 7px, transparent 7px),
-    rgba(255, 255, 255, 0.35);
-  border-color: rgba(255, 236, 170, 0.8);
-}
-
-.swatch--opened {
-  background: var(--purple);
-}
-
-.swatch--today {
-  background: var(--white);
-  box-shadow: 0 0 6px 1px rgba(255, 255, 255, 0.7);
-}
-
 .door--just-unlocked {
   animation: unwrap 0.9s cubic-bezier(0.3, 1.6, 0.5, 1) 1, glow 2.4s ease-in-out 0.9s infinite;
 }

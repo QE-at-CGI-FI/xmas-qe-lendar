@@ -27,11 +27,7 @@ export interface Messages {
   christmas: string;
   newYear: string;
   afterChristmas: string;
-  legendLabel: string;
   today: string;
-  readyToOpen: string;
-  openedByYou: string;
-  notYet: string;
   footer: string;
   whoWeAre: string;
   /** Title of the contributors view; the season's year is added after it. */
@@ -69,18 +65,14 @@ const en: Messages = {
   eyebrow: 'Quality Engineering Finland presents',
   slogan: 'Fully automated, deeply human',
   intro:
-    '24 days of insights, inspiration and software intelligence from our AI Application Testing team and the CGI quality engineering community in Finland. A new door opens every midnight, Finnish time.',
+    'A December of insights, inspiration and software intelligence from our AI Application Testing team and the CGI quality engineering community in Finland. A new door opens every midnight, Finnish time.',
   languages: 'In the languages of our team:',
   adventDoors: 'Advent doors, 1 to 24 December',
   newYearSection: 'New year door, 1 January',
   christmas: 'Christmas',
   newYear: 'New Year',
   afterChristmas: 'After Christmas, wait for it… bar-b-QE for the new year!',
-  legendLabel: 'Door colours',
   today: 'Today',
-  readyToOpen: 'Ready to open',
-  openedByYou: 'Opened by you',
-  notYet: 'Not yet',
   footer: 'Made with care by CGI Quality Engineering Finland',
   whoWeAre: 'Who we are',
   buildersTitle: 'Calendar builders',
@@ -116,18 +108,14 @@ const fi: Messages = {
   eyebrow: 'Quality Engineering Finland esittää',
   slogan: 'Täysin automatisoitu, syvästi inhimillinen',
   intro:
-    '24 päivää oivalluksia, inspiraatiota ja ohjelmistoälyä AI Application Testing -tiimiltämme ja CGI:n quality engineering -yhteisöltä Suomessa. Uusi luukku aukeaa joka keskiyö Suomen aikaa.',
+    'Joulukuu täynnä oivalluksia, inspiraatiota ja ohjelmistoälyä AI Application Testing -tiimiltämme ja CGI:n quality engineering -yhteisöltä Suomessa. Uusi luukku aukeaa joka keskiyö Suomen aikaa.',
   languages: 'Tiimimme kielillä:',
   adventDoors: 'Joulukalenterin luukut 1.–24. joulukuuta',
   newYearSection: 'Uudenvuoden luukku, 1. tammikuuta',
   christmas: 'Joulu',
   newYear: 'Uusi vuosi',
   afterChristmas: 'Joulun jälkeen malta vielä hetki… uutena vuonna bar-b-QE!',
-  legendLabel: 'Luukkujen värit',
   today: 'Tänään',
-  readyToOpen: 'Avattavissa',
-  openedByYou: 'Avaamasi',
-  notYet: 'Ei vielä',
   footer: 'Huolella tehnyt CGI Quality Engineering Finland',
   whoWeAre: 'Keitä olemme',
   buildersTitle: 'Kalenterin rakentajat',
@@ -163,18 +151,14 @@ const sv: Messages = {
   eyebrow: 'Quality Engineering Finland presenterar',
   slogan: 'Helt automatiserad, djupt mänsklig',
   intro:
-    '24 dagar av insikter, inspiration och mjukvaruintelligens från vårt AI Application Testing-team och CGI:s quality engineering-community i Finland. En ny lucka öppnas varje midnatt, finsk tid.',
+    'En december full av insikter, inspiration och mjukvaruintelligens från vårt AI Application Testing-team och CGI:s quality engineering-community i Finland. En ny lucka öppnas varje midnatt, finsk tid.',
   languages: 'På vårt teams språk:',
   adventDoors: 'Julkalenderns luckor, 1–24 december',
   newYearSection: 'Nyårsluckan, 1 januari',
   christmas: 'Jul',
   newYear: 'Nyår',
   afterChristmas: 'Efter julen, vänta lite till… bar-b-QE till nyår!',
-  legendLabel: 'Luckornas färger',
   today: 'I dag',
-  readyToOpen: 'Redo att öppnas',
-  openedByYou: 'Öppnad av dig',
-  notYet: 'Inte än',
   footer: 'Gjord med omsorg av CGI Quality Engineering Finland',
   whoWeAre: 'Vilka vi är',
   buildersTitle: 'Kalenderbyggarna',
@@ -210,18 +194,14 @@ const fr: Messages = {
   eyebrow: 'Quality Engineering Finland présente',
   slogan: 'Entièrement automatisé, profondément humain',
   intro:
-    "24 jours d'idées, d'inspiration et d'intelligence logicielle de notre équipe AI Application Testing et de la communauté quality engineering de CGI en Finlande. Une case s'ouvre chaque jour à minuit, heure de Finlande.",
+    "Un mois de décembre plein d'idées, d'inspiration et d'intelligence logicielle de notre équipe AI Application Testing et de la communauté quality engineering de CGI en Finlande. Une case s'ouvre chaque jour à minuit, heure de Finlande.",
   languages: 'Dans les langues de notre équipe :',
   adventDoors: "Cases du calendrier de l'Avent, du 1er au 24 décembre",
   newYearSection: 'Case du Nouvel An, 1er janvier',
   christmas: 'Noël',
   newYear: 'Nouvel An',
   afterChristmas: 'Après Noël, patience… un bar-b-QE pour la nouvelle année !',
-  legendLabel: 'Couleurs des cases',
   today: "Aujourd'hui",
-  readyToOpen: 'Prête à ouvrir',
-  openedByYou: 'Ouverte par vous',
-  notYet: 'Pas encore',
   footer: 'Fait avec soin par CGI Quality Engineering Finland',
   whoWeAre: 'Qui sommes-nous',
   buildersTitle: 'Bâtisseurs du calendrier',

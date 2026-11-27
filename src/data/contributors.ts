@@ -13,6 +13,8 @@ export const CONTRIBUTORS: Contributor[] = [
   { name: 'Jani Koivukoski', title: 'Testing Specialist at CGI' },
   { name: 'Sanna Fisk', title: 'Testing Specialist at CGI' },
   { name: 'Paula Reponen', title: 'Testing Specialist at CGI' },
+  { name: 'Minna Saonegin', title: 'Business Development at CGI' },
+  { name: 'Jouni Lindman', title: 'Test Lead at CGI' },
 ];
 
 /** Fisher–Yates shuffle; returns a new array. */
