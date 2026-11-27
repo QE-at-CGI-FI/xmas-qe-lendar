@@ -1,0 +1,6 @@
+node_modules/
+dist/
+.DS_Store
+
+# Unreleased calendar content stays local until its release day
+upcoming/
