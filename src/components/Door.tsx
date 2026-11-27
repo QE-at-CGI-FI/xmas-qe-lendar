@@ -65,7 +65,7 @@ export function Door({ door, unlocked, hasContent, tag, isToday, isOpened, justU
         </>
       )}
       <span className="door__icon" aria-hidden="true">
-        {!unlocked ? '🔒' : isOpened && tag ? TAGS[tag].icon : isOpened ? '✓' : '🎁'}
+        {!unlocked ? '🔒' : isOpened ? (tag ? TAGS[tag].icon : '✓') : null}
       </span>
     </button>
   );

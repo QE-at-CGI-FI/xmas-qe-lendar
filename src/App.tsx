@@ -5,6 +5,7 @@ import { useNow, useOpenedDoors } from './lib/hooks';
 import { Countdown } from './components/Countdown';
 import { Door } from './components/Door';
 import { DoorDialog } from './components/DoorDialog';
+import cgiLogo from '../CGI_logo.png';
 
 const JUST_UNLOCKED_MS = 6000;
 
@@ -64,33 +65,57 @@ export default function App() {
       )}
 
       <header className="hero">
-        <p className="eyebrow">CGI Quality Engineering Finland presents</p>
-        <h1>
-          Xmas QE-lendar <span className="year">{SEASON_YEAR}</span>
-        </h1>
-        <p className="slogan">Fully automated, deeply human</p>
-        <p className="intro">
-          Count down to Christmas with 24 days of insights, inspiration and software intelligence from our AI
-          Application Testing team and the CGI quality engineering community in Finland. A new door opens every
-          midnight, Finnish time. After Christmas, wait for it&hellip; bar-b-QE for the new year!
-        </p>
-        <Countdown now={now} />
+        <div className="hero__title">
+          <p className="eyebrow">
+            <span className="logo">
+              <img src={cgiLogo} alt="CGI" width="1280" height="600" />
+            </span>
+            Quality Engineering Finland presents
+          </p>
+          <h1>
+            Xmas QE-lendar <span className="year">{SEASON_YEAR}</span>
+          </h1>
+          <p className="slogan">Fully automated, deeply human</p>
+        </div>
+        <div className="hero__side">
+          <Countdown now={now} />
+          <p className="intro">
+            24 days of insights, inspiration and software intelligence from our AI Application Testing team and the
+            CGI quality engineering community in Finland. A new door opens every midnight, Finnish time.
+          </p>
+        </div>
       </header>
 
-      <main>
+      <main className="board">
         <section aria-label="Advent doors, 1 to 24 December" className="grid">
           {ADVENT_ORDER.map((door) => (
             <Door key={door} {...doorProps(door)} />
           ))}
         </section>
 
-        <div className="interlude" aria-hidden="true">
-          <span>Christmas</span>
-          <span className="dots">&middot; &middot; &middot; &middot; &middot;</span>
-          <span>New Year</span>
-        </div>
-
-        <section aria-label="New year door, 1 January" className="new-year">
+        <section aria-label="New year door, 1 January" className="finale">
+          <div className="interlude">
+            <p className="interlude__line" aria-hidden="true">
+              <span>Christmas</span>
+              <span className="dots">&middot; &middot; &middot; &middot; &middot;</span>
+              <span>New Year</span>
+            </p>
+            <p className="interlude__text">After Christmas, wait for it&hellip; bar-b-QE for the new year!</p>
+            <ul className="legend" aria-label="Door colours">
+              <li>
+                <span className="swatch swatch--today" /> Today
+              </li>
+              <li>
+                <span className="swatch swatch--ready" /> Ready to open
+              </li>
+              <li>
+                <span className="swatch swatch--opened" /> Opened by you
+              </li>
+              <li>
+                <span className="swatch swatch--locked" /> Not yet
+              </li>
+            </ul>
+          </div>
           <Door {...doorProps(NEW_YEAR_DOOR)} />
         </section>
       </main>

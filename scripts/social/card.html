@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<!-- Source for public/social-card.png (1200x630). Regenerate: npm run social -->
+<style>
+  * { box-sizing: border-box; }
+  html, body { margin: 0; width: 1200px; height: 630px; overflow: hidden; }
+  body {
+    font-family: Arial, Helvetica, sans-serif;
+    color: #fff;
+    background: #1e0a4c url('../../cgi-gradient.png') center / cover no-repeat;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 64px 72px;
+  }
+  .text { max-width: 640px; }
+  .eyebrow { display: flex; align-items: center; gap: 18px; font-size: 20px; font-weight: 700; letter-spacing: 0.16em; text-transform: uppercase; color: #c0c3e6; }
+  .logo { display: inline-flex; padding: 10px 16px; border-radius: 12px; background: #fff; box-shadow: 0 6px 20px rgba(11,20,36,.3); }
+  .logo img { height: 36px; display: block; }
+  h1 { margin: 34px 0 0; font-size: 84px; line-height: 1.02; letter-spacing: -0.02em; }
+  .year { color: #ff0a3c; text-shadow: 0 0 30px rgba(255,10,60,.55); }
+  .slogan { margin: 22px 0 0; font-size: 36px; font-style: italic; font-weight: 700; }
+  .what { margin: 26px 0 0; font-size: 24px; line-height: 1.4; color: rgba(255,255,255,.88); }
+  .doors { display: grid; grid-template-columns: repeat(3, 116px); gap: 16px; transform: rotate(4deg); }
+  .door { position: relative; height: 116px; border-radius: 16px; display: flex; align-items: center; justify-content: center; font-size: 40px; font-weight: 700; border: 2px solid rgba(255,255,255,.7); }
+  .ready {
+    background:
+      linear-gradient(90deg, transparent calc(50% - 7px), #e31937 0, #e31937 calc(50% + 7px), transparent 0),
+      linear-gradient(0deg, transparent calc(50% - 7px), #e31937 0, #e31937 calc(50% + 7px), transparent 0),
+      rgba(255,255,255,.22);
+  }
+  .ready span { display: flex; align-items: center; justify-content: center; width: 64px; height: 64px; border-radius: 50%; background: #e31937; font-size: 30px; box-shadow: 0 3px 10px rgba(11,20,36,.35); }
+  .opened { background: rgba(82,54,171,.9); border-color: rgba(192,195,230,.6); }
+  .locked { background: rgba(11,20,36,.35); border-color: rgba(255,255,255,.14); color: rgba(255,255,255,.45); }
+  .today { background: #fff; color: #e31937; box-shadow: 0 0 34px 8px rgba(255,255,255,.6); border-color: #fff; }
+</style>
+</head>
+<body>
+  <div class="text">
+    <div class="eyebrow"><span class="logo"><img src="../../CGI_logo.png" alt="CGI" /></span>Quality Engineering Finland</div>
+    <h1>Xmas QE-lendar <span class="year">2026</span></h1>
+    <p class="slogan">Fully automated, deeply human</p>
+    <p class="what">24 days of quality engineering &amp; software intelligence, plus a bar-b-QE for the new year.</p>
+  </div>
+  <div class="doors" aria-hidden="true">
+    <div class="door opened">7</div>
+    <div class="door ready"><span>15</span></div>
+    <div class="door locked">1</div>
+    <div class="door ready"><span>20</span></div>
+    <div class="door today">24</div>
+    <div class="door opened">4</div>
+    <div class="door locked">18</div>
+    <div class="door ready"><span>9</span></div>
+    <div class="door locked">2</div>
+  </div>
+</body>
+</html>

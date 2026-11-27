@@ -57,10 +57,15 @@ input {
 
 .hero {
   text-align: center;
-  margin-bottom: 40px;
+  margin-bottom: 32px;
 }
 
 .eyebrow {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
   margin: 0 0 12px;
   font-size: 0.8rem;
   font-weight: 700;
@@ -69,9 +74,24 @@ input {
   color: var(--lavender);
 }
 
+/* Red CGI logo on white, as the brand intends, as a small tile. */
+.logo {
+  display: inline-flex;
+  padding: 6px 10px;
+  border-radius: 8px;
+  background: var(--white);
+  box-shadow: 0 4px 14px rgba(11, 20, 36, 0.3);
+}
+
+.logo img {
+  display: block;
+  width: auto;
+  height: 22px;
+}
+
 h1 {
   margin: 0;
-  font-size: clamp(2.4rem, 7vw, 4.5rem);
+  font-size: clamp(2.4rem, 7vw, 3.6rem);
   line-height: 1.05;
   letter-spacing: -0.02em;
 }
@@ -82,23 +102,23 @@ h1 {
 }
 
 .slogan {
-  margin: 14px 0 0;
-  font-size: clamp(1.1rem, 2.6vw, 1.45rem);
+  margin: 10px 0 0;
+  font-size: clamp(1.1rem, 2.6vw, 1.35rem);
   font-style: italic;
   font-weight: 700;
 }
 
 .intro {
-  max-width: 640px;
-  margin: 18px auto 0;
-  line-height: 1.55;
+  max-width: 600px;
+  margin: 16px auto 0;
+  line-height: 1.5;
   color: rgba(255, 255, 255, 0.86);
 }
 
 .countdown {
   display: inline-block;
-  margin: 28px 0 0;
-  padding: 12px 22px;
+  margin: 24px 0 0;
+  padding: 10px 20px;
   border: 1px solid var(--glass-border);
   border-radius: 999px;
   background: var(--glass);
@@ -113,22 +133,82 @@ h1 {
 
 /* ---------- Door grid ---------- */
 
-.grid {
-  display: grid;
-  grid-template-columns: repeat(6, 1fr);
-  gap: 14px;
+.board {
+  margin: 0 auto;
 }
 
-@media (max-width: 820px) {
-  .grid {
-    grid-template-columns: repeat(4, 1fr);
-  }
+.grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 14px;
 }
 
 @media (max-width: 480px) {
   .grid {
     grid-template-columns: repeat(3, 1fr);
     gap: 10px;
+  }
+}
+
+/*
+ * Wide screens: slim header and an 8 x 3 grid. The board's width follows the
+ * window height, so header, all doors and the new year door fit on one screen.
+ * (~360px is everything on the page that isn't door rows.)
+ */
+@media (min-width: 900px) {
+  .page {
+    max-width: 1440px;
+    padding: 24px 24px 24px;
+  }
+
+  .hero,
+  .board {
+    max-width: max(720px, calc((100vh - 360px) * 8 / 3 + 84px));
+    max-width: max(720px, calc((100dvh - 360px) * 8 / 3 + 84px));
+    margin-left: auto;
+    margin-right: auto;
+  }
+
+  h1 {
+    font-size: clamp(2.2rem, 4vw, 3.6rem);
+    white-space: nowrap;
+  }
+
+  .hero {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 32px;
+    margin-bottom: 20px;
+    text-align: left;
+  }
+
+  .eyebrow {
+    flex-direction: row;
+    justify-content: flex-start;
+  }
+
+  .hero__side {
+    max-width: 440px;
+    text-align: right;
+  }
+
+  .countdown {
+    margin: 0;
+  }
+
+  .draft-banner {
+    margin: -24px -24px 16px;
+  }
+
+  .intro {
+    margin: 10px 0 0;
+    font-size: 0.9rem;
+  }
+
+  .grid {
+    grid-template-columns: repeat(8, 1fr);
+    gap: 12px;
   }
 }
 
@@ -184,51 +264,159 @@ h1 {
   text-transform: uppercase;
 }
 
+/*
+ * Door states, each clearly different:
+ *   locked  – dark and muted
+ *   ready   – a wrapped gift: glass with a red CGI ribbon
+ *   opened  – unwrapped by this viewer: solid CGI purple
+ *   today   – white, glowing; keeps its ribbon until opened
+ */
+:root {
+  --ribbon: 12px;
+}
+
 .door--locked {
   cursor: not-allowed;
-  background: rgba(11, 20, 36, 0.28);
-  border-color: rgba(255, 255, 255, 0.16);
-  color: rgba(255, 255, 255, 0.55);
+  background: rgba(11, 20, 36, 0.32);
+  border-color: rgba(255, 255, 255, 0.12);
+  color: rgba(255, 255, 255, 0.45);
 }
 
 .door--locked .door__icon {
-  opacity: 0.6;
+  opacity: 0.5;
 }
 
-.door--ready:hover {
+.door--ready {
+  --ribbon-color: var(--red);
+  background:
+    linear-gradient(90deg, transparent calc(50% - var(--ribbon) / 2), var(--ribbon-color) 0, var(--ribbon-color) calc(50% + var(--ribbon) / 2), transparent 0),
+    linear-gradient(0deg, transparent calc(50% - var(--ribbon) / 2), var(--ribbon-color) 0, var(--ribbon-color) calc(50% + var(--ribbon) / 2), transparent 0),
+    var(--glass-strong);
+  border: 2px solid rgba(255, 255, 255, 0.7);
+}
+
+/* The number sits in the ribbon's knot, so it stays readable. */
+.door--ready .door__number {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 2em;
+  height: 2em;
+  border-radius: 50%;
+  background: var(--ribbon-color);
+  color: var(--white);
+  font-size: clamp(1.3rem, 2.6vw, 1.9rem);
+  box-shadow: 0 3px 10px rgba(11, 20, 36, 0.35);
+}
+
+.door--ready:hover,
+.door--opened:hover {
   transform: translateY(-3px);
-  background: var(--glass-strong);
-  box-shadow: 0 10px 28px rgba(11, 20, 36, 0.35);
+  box-shadow: 0 10px 28px rgba(11, 20, 36, 0.4);
 }
 
 .door--opened {
-  background: linear-gradient(135deg, rgba(82, 54, 171, 0.75), rgba(227, 25, 55, 0.55));
-  border-color: rgba(255, 255, 255, 0.45);
-}
-
-.door--opened:hover {
-  transform: translateY(-3px);
+  background: rgba(82, 54, 171, 0.88);
+  border-color: rgba(192, 195, 230, 0.6);
 }
 
 .door--today {
   border: 2px solid var(--white);
-  background: linear-gradient(135deg, var(--red), var(--hot-red));
-  box-shadow: 0 0 0 0 rgba(255, 10, 60, 0.6);
+  color: var(--red);
   animation: glow 2.4s ease-in-out infinite;
 }
 
+.door--today.door--ready {
+  background:
+    linear-gradient(90deg, transparent calc(50% - var(--ribbon) / 2), var(--ribbon-color) 0, var(--ribbon-color) calc(50% + var(--ribbon) / 2), transparent 0),
+    linear-gradient(0deg, transparent calc(50% - var(--ribbon) / 2), var(--ribbon-color) 0, var(--ribbon-color) calc(50% + var(--ribbon) / 2), transparent 0),
+    var(--white);
+}
+
 .door--today.door--opened {
-  background: linear-gradient(135deg, var(--purple), var(--red));
+  background: var(--white);
+}
+
+.door--today .door__badge {
+  background: var(--red);
+  color: var(--white);
+}
+
+/* The new year door is a wide label, not a knot: a festive gradient when ready, white on the day. */
+.door--new-year.door--ready {
+  background: linear-gradient(120deg, var(--red), var(--purple));
+}
+
+.door--new-year.door--ready.door--today {
+  background: var(--white);
+}
+
+.door--new-year .door__number {
+  width: auto;
+  height: auto;
+  border-radius: 0;
+  background: none;
+  box-shadow: none;
+  color: inherit;
 }
 
 @keyframes glow {
   0%,
   100% {
-    box-shadow: 0 0 14px 2px rgba(255, 10, 60, 0.45);
+    box-shadow: 0 0 12px 2px rgba(255, 255, 255, 0.45);
   }
   50% {
-    box-shadow: 0 0 30px 8px rgba(255, 10, 60, 0.75);
+    box-shadow: 0 0 30px 8px rgba(255, 255, 255, 0.8);
   }
+}
+
+/* ---------- Legend ---------- */
+
+.legend {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 6px 16px;
+  margin: 12px 0 0;
+  padding: 0;
+  list-style: none;
+  font-size: 0.8rem;
+  color: rgba(255, 255, 255, 0.86);
+}
+
+.legend li {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.swatch {
+  width: 16px;
+  height: 16px;
+  border-radius: 4px;
+  border: 1px solid rgba(255, 255, 255, 0.5);
+}
+
+.swatch--locked {
+  background: rgba(11, 20, 36, 0.5);
+}
+
+.swatch--ready {
+  --ribbon: 4px;
+  --ribbon-color: var(--red);
+  background:
+    linear-gradient(90deg, transparent calc(50% - var(--ribbon) / 2), var(--ribbon-color) 0, var(--ribbon-color) calc(50% + var(--ribbon) / 2), transparent 0),
+    linear-gradient(0deg, transparent calc(50% - var(--ribbon) / 2), var(--ribbon-color) 0, var(--ribbon-color) calc(50% + var(--ribbon) / 2), transparent 0),
+    rgba(255, 255, 255, 0.35);
+}
+
+.swatch--opened {
+  background: var(--purple);
+}
+
+.swatch--today {
+  background: var(--white);
+  box-shadow: 0 0 6px 1px rgba(255, 255, 255, 0.7);
 }
 
 .door--just-unlocked {
@@ -266,12 +454,24 @@ h1 {
 
 /* ---------- The wait, and the new year door ---------- */
 
+.finale {
+  margin-top: 40px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 20px;
+}
+
 .interlude {
+  text-align: center;
+}
+
+.interlude__line {
   display: flex;
   align-items: center;
   justify-content: center;
   gap: 14px;
-  margin: 56px 0 28px;
+  margin: 0;
   color: var(--lavender);
   font-size: 0.8rem;
   font-weight: 700;
@@ -279,26 +479,27 @@ h1 {
   text-transform: uppercase;
 }
 
-.interlude .dots {
+.interlude__line .dots {
   letter-spacing: 0.4em;
   opacity: 0.7;
 }
 
-.new-year {
-  display: flex;
-  justify-content: center;
+.interlude__text {
+  margin: 8px 0 0;
+  font-size: 0.9rem;
+  color: rgba(255, 255, 255, 0.86);
 }
 
 .door--new-year {
   aspect-ratio: auto;
   width: min(100%, 520px);
-  min-height: 160px;
-  padding: 24px;
+  min-height: 140px;
+  padding: 20px;
   border-width: 2px;
 }
 
 .door--new-year .door__number {
-  font-size: clamp(2rem, 6vw, 3rem);
+  font-size: clamp(2rem, 6vw, 2.6rem);
 }
 
 .door__kicker,
@@ -316,10 +517,42 @@ h1 {
   opacity: 0.85;
 }
 
+/* Wide screens: the wait on the left, the new year door under the last 3 columns. */
+@media (min-width: 900px) {
+  .finale {
+    display: grid;
+    grid-template-columns: repeat(8, 1fr);
+    gap: 12px;
+    align-items: center;
+    margin-top: 20px;
+  }
+
+  .interlude {
+    grid-column: 1 / 6;
+  }
+
+  .door--new-year {
+    grid-column: 6 / 9;
+    width: 100%;
+    min-height: 0;
+    padding: 12px 16px;
+    gap: 2px;
+  }
+
+  .door--new-year .door__number {
+    font-size: 1.8rem;
+  }
+
+  .door--new-year .door__kicker,
+  .door--new-year .door__hint {
+    font-size: 0.75rem;
+  }
+}
+
 /* ---------- Footer ---------- */
 
 .footer {
-  margin-top: 64px;
+  margin-top: 48px;
   text-align: center;
   font-size: 0.85rem;
   color: rgba(255, 255, 255, 0.75);
