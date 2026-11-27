@@ -23,7 +23,14 @@ for (const [name, size] of [['favicon-32.png', 32], ['apple-touch-icon.png', 180
   // The SVG has no fixed size, so opened directly it fills the viewport.
   await page.goto(pathToFileURL(path.join(pub, 'favicon.svg')).href);
   // iOS rounds the corners itself and shows transparent corners as black.
-  if (name === 'apple-touch-icon.png') await page.evaluate(() => (document.documentElement.style.background = '#5236ab'));
+  if (name === 'apple-touch-icon.png') {
+    await page.evaluate(() => {
+      const svg = document.documentElement;
+      svg.style.background = '#1e0a4c';
+      // Breathing room around the artwork (it is drawn on a 128 x 128 grid).
+      svg.setAttribute('viewBox', '-16 -16 160 160');
+    });
+  }
   await page.screenshot({ path: path.join(pub, name), omitBackground: true });
 }
 

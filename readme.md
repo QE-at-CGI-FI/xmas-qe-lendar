@@ -52,3 +52,7 @@ Local preview helpers (dev server only, ignored in production):
 ## Deploying
 
 Every push to `main` runs the tests, builds, and deploys to GitHub Pages (`.github/workflows/deploy.yml`). One-time setup: repo **Settings → Pages → Source: GitHub Actions**.
+
+## Credits
+
+The 🎄 favicon is the Christmas tree from [Noto Emoji](https://github.com/googlefonts/noto-emoji) by Google, used under the Apache License 2.0.
