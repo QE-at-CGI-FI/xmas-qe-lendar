@@ -99,11 +99,6 @@ export function nextUnlock(now: number): { door: number; at: number } | null {
   return null;
 }
 
-/** "12 Dec" / "1 Jan 2027" – how a door's date is shown to people. */
-export function doorDateLabel(door: number): string {
-  return door === NEW_YEAR_DOOR ? `1 Jan ${SEASON_YEAR + 1}` : `${door} Dec`;
-}
-
 /**
  * Parse a time-travel value for local previews. With an explicit offset or Z
  * it is taken as-is; otherwise it is read as Finnish wall-clock time.

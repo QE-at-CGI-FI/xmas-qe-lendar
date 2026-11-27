@@ -4,8 +4,9 @@
  *
  *   npm run release -- 12
  *
- *   upcoming/12/index.md   ->  src/content/days/12.md
- *   upcoming/12/<files>    ->  public/days/12/<files>
+ *   upcoming/12/index.md      ->  src/content/days/12.md     (English original)
+ *   upcoming/12/index.fi.md   ->  src/content/days/12.fi.md  (optional translations: fi, sv, fr)
+ *   upcoming/12/<files>       ->  public/days/12/<files>
  *
  * Then commit and push. The page itself keeps the door locked until
  * 00:00 Finnish time on its day, so releasing the day before is fine.
@@ -33,18 +34,25 @@ if (!fs.existsSync(sourceMd)) {
   process.exit(1);
 }
 
-const markdown = fs.readFileSync(sourceMd, 'utf8');
-if (/^draft:\s*true\s*$/m.test(markdown) && !force) {
-  console.error(`Door ${door} is still marked "draft: true". Finish it and remove that line, or use --force.`);
+const TEXT_FILE = /^index(?:\.(fi|en|sv|fr))?\.md$/;
+const textFiles = fs.readdirSync(sourceDir).filter((f) => TEXT_FILE.test(f));
+
+const stillDraft = textFiles.filter((f) => /^draft:\s*true\s*$/m.test(fs.readFileSync(path.join(sourceDir, f), 'utf8')));
+if (stillDraft.length && !force) {
+  console.error(`Door ${door} is still marked "draft: true" in ${stillDraft.join(', ')}. Finish it and remove that line, or use --force.`);
   process.exit(1);
 }
 
-const targetMd = path.join(root, 'src', 'content', 'days', `${pad}.md`);
-fs.mkdirSync(path.dirname(targetMd), { recursive: true });
-fs.copyFileSync(sourceMd, targetMd);
-const released = [path.relative(root, targetMd)];
+const released = [];
+for (const file of textFiles) {
+  const lang = file.match(TEXT_FILE)[1];
+  const targetMd = path.join(root, 'src', 'content', 'days', lang && lang !== 'en' ? `${pad}.${lang}.md` : `${pad}.md`);
+  fs.mkdirSync(path.dirname(targetMd), { recursive: true });
+  fs.copyFileSync(path.join(sourceDir, file), targetMd);
+  released.push(path.relative(root, targetMd));
+}
 
-const assets = fs.readdirSync(sourceDir).filter((f) => f !== 'index.md' && !f.startsWith('.'));
+const assets = fs.readdirSync(sourceDir).filter((f) => !TEXT_FILE.test(f) && !f.startsWith('.'));
 if (assets.length) {
   const assetDir = path.join(root, 'public', 'days', pad);
   fs.mkdirSync(assetDir, { recursive: true });

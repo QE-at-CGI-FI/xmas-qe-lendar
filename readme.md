@@ -27,12 +27,18 @@ Edit `upcoming/NN/index.md`:
 ```markdown
 ---
 title: We test someone's Advent of Code with AI
-tag: fun            # ai | fi | learned | fun
 draft: true         # remove when ready to release
 ---
 
 Markdown content. Images go in the same folder: ![Team](./team.jpg)
 ```
+
+### Languages
+
+The calendar speaks Finnish, English, Swedish and French: the languages of our team. On a first visit the calendar follows the browser's language, or English if that isn't one of ours. When viewers pick a language in the header, their browser remembers it, the same way as opened doors. A link like `?lang=fi` opens the calendar in that language.
+
+- Page texts live in `src/lib/messages.ts`. The translations were drafted with AI, so native speakers, please review them!
+- `index.md` is a door's English original. Translations go next to it as `index.fi.md`, `index.sv.md` and `index.fr.md`. A door without a translation shows the original, with a note saying which language it is in.
 
 ## Day-to-day
 

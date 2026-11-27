@@ -1,22 +1,23 @@
 import { useState } from 'react';
-import { NEW_YEAR_DOOR, doorDateLabel } from '../lib/calendar';
-import { TAGS, type Tag } from '../lib/content';
+import { NEW_YEAR_DOOR } from '../lib/calendar';
+import { doorDate, useI18n } from '../lib/i18n';
+import { Bow } from './Bow';
 
 interface DoorProps {
   door: number;
   unlocked: boolean;
   hasContent: boolean;
-  tag?: Tag;
   isToday: boolean;
   isOpened: boolean;
   justUnlocked: boolean;
   onOpen: () => void;
 }
 
-export function Door({ door, unlocked, hasContent, tag, isToday, isOpened, justUnlocked, onOpen }: DoorProps) {
+export function Door({ door, unlocked, hasContent, isToday, isOpened, justUnlocked, onOpen }: DoorProps) {
+  const { t, lang } = useI18n();
   const [wiggle, setWiggle] = useState(false);
   const isNewYear = door === NEW_YEAR_DOOR;
-  const date = doorDateLabel(door);
+  const date = doorDate(door, lang);
 
   const state = !unlocked ? 'locked' : isOpened ? 'opened' : 'ready';
   const classes = [
@@ -31,8 +32,8 @@ export function Door({ door, unlocked, hasContent, tag, isToday, isOpened, justU
     .join(' ');
 
   const label = !unlocked
-    ? `Door ${door}, opens ${date} at midnight Finnish time`
-    : `Door ${door}, ${date}${isOpened ? ', opened' : ''}${hasContent ? '' : ', coming soon'}`;
+    ? t.doorLocked(door, date)
+    : `${t.door(door)}, ${date}${isOpened ? t.openedSuffix : ''}${hasContent ? '' : t.comingSoonSuffix}`;
 
   const handleClick = () => {
     if (unlocked) {
@@ -49,24 +50,29 @@ export function Door({ door, unlocked, hasContent, tag, isToday, isOpened, justU
       className={classes}
       aria-label={label}
       aria-disabled={!unlocked}
-      title={unlocked ? undefined : `Opens ${date} at 00:00 Finnish time`}
+      title={unlocked ? undefined : t.lockedTooltip(date)}
       onClick={handleClick}
     >
       {isNewYear ? (
         <>
           <span className="door__kicker">{date}</span>
-          <span className="door__number">bar-b-QE</span>
-          <span className="door__hint">{unlocked ? 'Happy New Year! Open me' : 'The final door, after the wait'}</span>
+          <span className="door__number" lang="en">
+            bar-b-QE
+          </span>
+          <span className="door__hint">{unlocked ? t.newYearOpen : t.newYearWait}</span>
         </>
       ) : (
         <>
+          {state === 'ready' && <Bow />}
           <span className="door__number">{door}</span>
-          {isToday && unlocked && <span className="door__badge">Today</span>}
+          {isToday && unlocked && <span className="door__badge">{t.today}</span>}
         </>
       )}
-      <span className="door__icon" aria-hidden="true">
-        {!unlocked ? '🔒' : isOpened ? (tag ? TAGS[tag].icon : '✓') : null}
-      </span>
+      {!unlocked && (
+        <span className="door__icon" aria-hidden="true">
+          🔒
+        </span>
+      )}
     </button>
   );
 }

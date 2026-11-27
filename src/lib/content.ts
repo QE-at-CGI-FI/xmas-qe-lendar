@@ -1,23 +1,17 @@
 import { marked } from 'marked';
-
-export type Tag = 'ai' | 'fi' | 'learned' | 'fun';
-
-export const TAGS: Record<Tag, { icon: string; label: string }> = {
-  ai: { icon: '🤖', label: 'AI Application Testing' },
-  fi: { icon: '🇫🇮', label: 'CGI QE Finland' },
-  learned: { icon: '🎓', label: 'Done & learned' },
-  fun: { icon: '🎉', label: 'Festive' },
-};
+import { DEFAULT_LANG, LANGS, type Lang } from './messages';
 
 export interface DoorContent {
   door: number;
+  lang: Lang;
   title: string;
-  tag?: Tag;
   draft: boolean;
   html: string;
 }
 
-export type ContentMap = Record<number, DoorContent>;
+/** A door's content per language. The English original is `NN.md`, translations `NN.fi.md` etc. */
+export type DoorVersions = Partial<Record<Lang, DoorContent>>;
+export type ContentMap = Record<number, DoorVersions>;
 
 /** Splits an optional `---` frontmatter block of `key: value` lines from the body. */
 export function parseFrontmatter(raw: string): { meta: Record<string, string>; body: string } {
@@ -35,20 +29,34 @@ export function parseFrontmatter(raw: string): { meta: Record<string, string>; b
  * Turns one door's markdown into renderable content. Relative links to the
  * door's own files (`./photo.png`) are pointed at `assetBase`.
  */
-export function parseDoor(door: number, raw: string, assetBase: string): DoorContent {
+export function parseDoor(door: number, lang: Lang, raw: string, assetBase: string): DoorContent {
   const { meta, body } = parseFrontmatter(raw);
   const withAssets = body.replace(/(\]\(|src=["'])\.\//g, `$1${assetBase}`);
-  const tag = meta.tag in TAGS ? (meta.tag as Tag) : undefined;
   return {
     door,
+    lang,
     title: meta.title || `Door ${door}`,
-    tag,
     draft: meta.draft === 'true',
     html: marked.parse(withAssets, { async: false }),
   };
 }
 
-/** Released doors: src/content/days/NN.md, with their files in public/days/NN/. */
+const LANG_SUFFIX = `(?:\\.(${LANGS.join('|')}))?\\.md$`;
+
+/** Reads `12.md` / `12.fi.md`-style names (or `index.md` / `index.fi.md` inside a door folder). */
+export function fileLang(path: string): Lang | null {
+  const m = path.match(new RegExp(LANG_SUFFIX));
+  if (!m) return null;
+  return (m[1] as Lang | undefined) ?? DEFAULT_LANG;
+}
+
+/** The viewer's language if the door has it, otherwise the English original. */
+export function pickVersion(versions: DoorVersions | undefined, lang: Lang): DoorContent | undefined {
+  if (!versions) return undefined;
+  return versions[lang] ?? versions[DEFAULT_LANG] ?? Object.values(versions)[0];
+}
+
+/** Released doors: src/content/days/NN[.lang].md, with their files in public/days/NN/. */
 function loadReleased(): ContentMap {
   const files = import.meta.glob('../content/days/*.md', {
     query: '?raw',
@@ -57,10 +65,11 @@ function loadReleased(): ContentMap {
   }) as Record<string, string>;
   const doors: ContentMap = {};
   for (const [path, raw] of Object.entries(files)) {
-    const door = Number(path.match(/(\d+)\.md$/)?.[1]);
-    if (!door) continue;
+    const door = Number(path.match(/\/(\d+)(?:\.[a-z]{2})?\.md$/)?.[1]);
+    const lang = fileLang(path);
+    if (!door || !lang) continue;
     const pad = String(door).padStart(2, '0');
-    doors[door] = parseDoor(door, raw, `${import.meta.env.BASE_URL}days/${pad}/`);
+    (doors[door] ??= {})[lang] = parseDoor(door, lang, raw, `${import.meta.env.BASE_URL}days/${pad}/`);
   }
   return doors;
 }

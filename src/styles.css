@@ -56,8 +56,38 @@ input {
 /* ---------- Hero ---------- */
 
 .hero {
+  display: grid;
+  grid-template-areas: 'eyebrow' 'title' 'side' 'langs';
+  justify-items: center;
   text-align: center;
   margin-bottom: 32px;
+}
+
+.eyebrow {
+  grid-area: eyebrow;
+}
+
+.hero__title {
+  grid-area: title;
+}
+
+.hero__side {
+  grid-area: side;
+}
+
+.hero__langs {
+  grid-area: langs;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 6px 10px;
+  margin-top: 20px;
+}
+
+.hero__langs-note {
+  font-size: 0.78rem;
+  color: var(--lavender);
 }
 
 .eyebrow {
@@ -126,6 +156,44 @@ h1 {
   -webkit-backdrop-filter: blur(10px);
 }
 
+.lang-switcher {
+  display: inline-flex;
+  padding: 3px;
+  border: 1px solid var(--glass-border);
+  border-radius: 999px;
+  background: var(--glass);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+}
+
+.lang-switcher__option {
+  min-width: 36px;
+  padding: 7px 8px;
+  border: none;
+  border-radius: 999px;
+  background: transparent;
+  color: rgba(255, 255, 255, 0.85);
+  font-size: 0.8rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  cursor: pointer;
+}
+
+.lang-switcher__option:hover {
+  color: var(--white);
+  background: rgba(255, 255, 255, 0.14);
+}
+
+.lang-switcher__option[aria-pressed='true'] {
+  background: var(--white);
+  color: var(--red);
+}
+
+.lang-switcher__option:focus-visible {
+  outline: 3px solid var(--white);
+  outline-offset: 2px;
+}
+
 .countdown__time {
   font-variant-numeric: tabular-nums;
   color: var(--white);
@@ -170,15 +238,17 @@ h1 {
   }
 
   h1 {
-    font-size: clamp(2.2rem, 4vw, 3.6rem);
+    font-size: clamp(2.2rem, 3.5vw, 3.6rem);
     white-space: nowrap;
   }
 
   .hero {
-    display: flex;
-    align-items: flex-end;
-    justify-content: space-between;
-    gap: 32px;
+    grid-template-areas: 'eyebrow langs' 'title side';
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    align-items: end;
+    justify-items: stretch;
+    column-gap: 24px;
+    row-gap: 4px;
     margin-bottom: 20px;
     text-align: left;
   }
@@ -186,10 +256,16 @@ h1 {
   .eyebrow {
     flex-direction: row;
     justify-content: flex-start;
+    align-self: center;
+    margin: 0;
+  }
+
+  .hero__langs {
+    justify-content: flex-end;
+    margin: 0;
   }
 
   .hero__side {
-    max-width: 440px;
     text-align: right;
   }
 
@@ -202,8 +278,9 @@ h1 {
   }
 
   .intro {
-    margin: 10px 0 0;
-    font-size: 0.9rem;
+    max-width: 560px;
+    margin: 8px 0 0 auto;
+    font-size: 0.85rem;
   }
 
   .grid {
@@ -249,30 +326,42 @@ h1 {
   font-size: 0.95rem;
 }
 
+.door {
+  container-type: inline-size;
+}
+
+/* Scales with the door so "Aujourd'hui" fits as well as "I dag". */
 .door__badge {
   position: absolute;
   top: 8px;
   left: 50%;
   transform: translateX(-50%);
-  padding: 2px 8px;
+  max-width: calc(100% - 8px);
+  white-space: nowrap;
+  padding: 2px clamp(4px, 5cqi, 8px);
   border-radius: 999px;
   background: var(--white);
   color: var(--red);
-  font-size: 0.68rem;
+  font-size: clamp(0.5rem, 8cqi, 0.68rem);
   font-weight: 700;
-  letter-spacing: 0.08em;
+  letter-spacing: 0.06em;
   text-transform: uppercase;
 }
 
 /*
  * Door states, each clearly different:
  *   locked  – dark and muted
- *   ready   – a wrapped gift: glass with a red CGI ribbon
+ *   ready   – a wrapped gift: golden ribbon and a glittering bow
  *   opened  – unwrapped by this viewer: solid CGI purple
- *   today   – white, glowing; keeps its ribbon until opened
+ *   today   – white, glowing; keeps its ribbon and bow until opened
  */
 :root {
-  --ribbon: 12px;
+  --gold-light: #fff4c2;
+  --gold: #f2c94c;
+  --gold-deep: #b8862b;
+  /* Ribbon width and where it runs: off-centre, so the number has room. */
+  --ribbon: 8px;
+  --ribbon-at: 30%;
 }
 
 .door--locked {
@@ -286,27 +375,98 @@ h1 {
   opacity: 0.5;
 }
 
-.door--ready {
-  --ribbon-color: var(--red);
+.door--ready:not(.door--new-year) {
+  --wrap: var(--glass-strong);
+  overflow: hidden;
   background:
-    linear-gradient(90deg, transparent calc(50% - var(--ribbon) / 2), var(--ribbon-color) 0, var(--ribbon-color) calc(50% + var(--ribbon) / 2), transparent 0),
-    linear-gradient(0deg, transparent calc(50% - var(--ribbon) / 2), var(--ribbon-color) 0, var(--ribbon-color) calc(50% + var(--ribbon) / 2), transparent 0),
-    var(--glass-strong);
-  border: 2px solid rgba(255, 255, 255, 0.7);
+    linear-gradient(
+      90deg,
+      transparent calc(var(--ribbon-at) - var(--ribbon) / 2),
+      var(--gold-deep) calc(var(--ribbon-at) - var(--ribbon) / 2),
+      var(--gold-light) var(--ribbon-at),
+      var(--gold-deep) calc(var(--ribbon-at) + var(--ribbon) / 2),
+      transparent calc(var(--ribbon-at) + var(--ribbon) / 2)
+    ),
+    linear-gradient(
+      180deg,
+      transparent calc(var(--ribbon-at) - var(--ribbon) / 2),
+      var(--gold-deep) calc(var(--ribbon-at) - var(--ribbon) / 2),
+      var(--gold-light) var(--ribbon-at),
+      var(--gold-deep) calc(var(--ribbon-at) + var(--ribbon) / 2),
+      transparent calc(var(--ribbon-at) + var(--ribbon) / 2)
+    ),
+    var(--wrap);
+  border: 2px solid rgba(255, 236, 170, 0.75);
 }
 
-/* The number sits in the ribbon's knot, so it stays readable. */
-.door--ready .door__number {
+/* A slow glitter sheen across the wrapping. */
+.door--ready:not(.door--new-year)::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: linear-gradient(115deg, transparent 35%, rgba(255, 246, 200, 0.55) 48%, rgba(255, 255, 255, 0.85) 50%, transparent 62%);
+  background-size: 300% 100%;
+  background-position: 120% 0;
+  animation: sheen 5s ease-in-out infinite;
+}
+
+@keyframes sheen {
+  0%,
+  55% {
+    background-position: 120% 0;
+  }
+  100% {
+    background-position: -120% 0;
+  }
+}
+
+/* The number sits in the open corner of the gift, clear of the ribbon. */
+.door--ready:not(.door--new-year) .door__number {
+  position: absolute;
+  inset: calc(var(--ribbon-at) + var(--ribbon)) 0 0 calc(var(--ribbon-at) + var(--ribbon));
   display: flex;
   align-items: center;
   justify-content: center;
-  width: 2em;
-  height: 2em;
-  border-radius: 50%;
-  background: var(--ribbon-color);
-  color: var(--white);
-  font-size: clamp(1.3rem, 2.6vw, 1.9rem);
-  box-shadow: 0 3px 10px rgba(11, 20, 36, 0.35);
+  text-shadow: 0 2px 10px rgba(11, 20, 36, 0.5);
+}
+
+.bow {
+  position: absolute;
+  z-index: 1;
+  /* Bow knot centred where the ribbons cross. */
+  width: 60%;
+  left: calc(var(--ribbon-at) - 30%);
+  top: calc(var(--ribbon-at) - 23%);
+  filter: drop-shadow(0 2px 3px rgba(80, 50, 0, 0.35));
+  pointer-events: none;
+}
+
+.bow__sparkle {
+  fill: #ffffff;
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: twinkle 2.6s ease-in-out infinite;
+}
+
+.bow__sparkle:nth-of-type(2) {
+  animation-delay: 0.9s;
+}
+
+.bow__sparkle:nth-of-type(3) {
+  animation-delay: 1.7s;
+}
+
+@keyframes twinkle {
+  0%,
+  100% {
+    opacity: 0;
+    transform: scale(0.3);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1);
+  }
 }
 
 .door--ready:hover,
@@ -326,11 +486,13 @@ h1 {
   animation: glow 2.4s ease-in-out infinite;
 }
 
-.door--today.door--ready {
-  background:
-    linear-gradient(90deg, transparent calc(50% - var(--ribbon) / 2), var(--ribbon-color) 0, var(--ribbon-color) calc(50% + var(--ribbon) / 2), transparent 0),
-    linear-gradient(0deg, transparent calc(50% - var(--ribbon) / 2), var(--ribbon-color) 0, var(--ribbon-color) calc(50% + var(--ribbon) / 2), transparent 0),
-    var(--white);
+.door--today.door--ready:not(.door--new-year) {
+  --wrap: var(--white);
+  border-color: var(--white);
+}
+
+.door--today.door--ready .door__number {
+  text-shadow: none;
 }
 
 .door--today.door--opened {
@@ -342,22 +504,22 @@ h1 {
   color: var(--white);
 }
 
-/* The new year door is a wide label, not a knot: a festive gradient when ready, white on the day. */
+/* On a wrapped door the badge moves to the top-right corner, away from the bow. */
+.door--today.door--ready .door__badge {
+  z-index: 2;
+  left: auto;
+  right: 6px;
+  top: 6px;
+  transform: none;
+}
+
+/* The new year door is a wide label: a festive gradient when ready, white on the day. */
 .door--new-year.door--ready {
   background: linear-gradient(120deg, var(--red), var(--purple));
 }
 
 .door--new-year.door--ready.door--today {
   background: var(--white);
-}
-
-.door--new-year .door__number {
-  width: auto;
-  height: auto;
-  border-radius: 0;
-  background: none;
-  box-shadow: none;
-  color: inherit;
 }
 
 @keyframes glow {
@@ -402,12 +564,11 @@ h1 {
 }
 
 .swatch--ready {
-  --ribbon: 4px;
-  --ribbon-color: var(--red);
   background:
-    linear-gradient(90deg, transparent calc(50% - var(--ribbon) / 2), var(--ribbon-color) 0, var(--ribbon-color) calc(50% + var(--ribbon) / 2), transparent 0),
-    linear-gradient(0deg, transparent calc(50% - var(--ribbon) / 2), var(--ribbon-color) 0, var(--ribbon-color) calc(50% + var(--ribbon) / 2), transparent 0),
+    linear-gradient(90deg, transparent 4px, var(--gold) 4px, var(--gold) 7px, transparent 7px),
+    linear-gradient(180deg, transparent 4px, var(--gold) 4px, var(--gold) 7px, transparent 7px),
     rgba(255, 255, 255, 0.35);
+  border-color: rgba(255, 236, 170, 0.8);
 }
 
 .swatch--opened {
@@ -703,6 +864,95 @@ h1 {
   padding: 4px 16px;
   border-left: 4px solid var(--red);
   color: #3a3f55;
+}
+
+.dialog__notice {
+  margin: 12px 0 0;
+  padding: 8px 12px;
+  border-radius: 8px;
+  background: #eeeaf8;
+  color: var(--purple);
+  font-size: 0.9rem;
+}
+
+/* ---------- Who we are ---------- */
+
+.who-link {
+  margin-top: 10px;
+  padding: 2px 4px;
+  border: none;
+  background: none;
+  color: rgba(255, 255, 255, 0.8);
+  font-size: 0.8rem;
+  text-decoration: underline;
+  text-decoration-color: rgba(255, 255, 255, 0.4);
+  text-underline-offset: 3px;
+  cursor: pointer;
+}
+
+.who-link:hover {
+  color: var(--white);
+  text-decoration-color: var(--gold);
+}
+
+.who-link:focus-visible {
+  outline: 2px solid var(--white);
+  outline-offset: 2px;
+  border-radius: 4px;
+}
+
+.dialog__title-only {
+  margin: 4px 0 0;
+}
+
+.contributors {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  gap: 10px 20px;
+  margin: 16px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.contributor {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  padding: 10px 12px;
+  border-radius: 10px;
+  background: #f6f4fc;
+  animation: pop 0.3s ease-out both;
+}
+
+.contributor__star {
+  font-size: 1.3rem;
+  line-height: 1.2;
+}
+
+.contributor__name {
+  display: block;
+  font-weight: 700;
+}
+
+.contributor__title {
+  display: block;
+  font-size: 0.85rem;
+  color: #4a4f66;
+}
+
+.shuffle {
+  margin-top: 16px;
+  padding: 8px 14px;
+  border: 1px solid #d9d4ef;
+  border-radius: 999px;
+  background: var(--white);
+  color: var(--purple);
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.shuffle:hover {
+  background: #eeeaf8;
 }
 
 .dialog__footer {
