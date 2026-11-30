@@ -5,7 +5,7 @@
  *   npm run release -- 12
  *
  *   upcoming/12/index.md      ->  src/content/days/12.md     (English original)
- *   upcoming/12/index.fi.md   ->  src/content/days/12.fi.md  (optional translations: fi, sv, fr)
+ *   upcoming/12/index.fi.md   ->  src/content/days/12.fi.md  (optional translations: fi, sv, fr, savo)
  *   upcoming/12/<files>       ->  public/days/12/<files>
  *
  * Then commit and push. The page itself keeps the door locked until
@@ -34,7 +34,7 @@ if (!fs.existsSync(sourceMd)) {
   process.exit(1);
 }
 
-const TEXT_FILE = /^index(?:\.(fi|en|sv|fr))?\.md$/;
+const TEXT_FILE = /^index(?:\.(fi|en|sv|fr|savo))?\.md$/;
 const textFiles = fs.readdirSync(sourceDir).filter((f) => TEXT_FILE.test(f));
 
 const stillDraft = textFiles.filter((f) => /^draft:\s*true\s*$/m.test(fs.readFileSync(path.join(sourceDir, f), 'utf8')));

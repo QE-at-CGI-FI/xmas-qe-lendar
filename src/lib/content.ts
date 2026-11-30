@@ -1,5 +1,5 @@
 import { marked } from 'marked';
-import { DEFAULT_LANG, LANGS, type Lang } from './messages';
+import { ALL_LANGS, DEFAULT_LANG, FALLBACK, type Lang } from './messages';
 
 export interface DoorContent {
   door: number;
@@ -41,7 +41,7 @@ export function parseDoor(door: number, lang: Lang, raw: string, assetBase: stri
   };
 }
 
-const LANG_SUFFIX = `(?:\\.(${LANGS.join('|')}))?\\.md$`;
+const LANG_SUFFIX = `(?:\\.(${ALL_LANGS.join('|')}))?\\.md$`;
 
 /** Reads `12.md` / `12.fi.md`-style names (or `index.md` / `index.fi.md` inside a door folder). */
 export function fileLang(path: string): Lang | null {
@@ -50,10 +50,11 @@ export function fileLang(path: string): Lang | null {
   return (m[1] as Lang | undefined) ?? DEFAULT_LANG;
 }
 
-/** The viewer's language if the door has it, otherwise the English original. */
+/** The viewer's language if the door has it, then its fallback (Savo → Finnish), then the English original. */
 export function pickVersion(versions: DoorVersions | undefined, lang: Lang): DoorContent | undefined {
   if (!versions) return undefined;
-  return versions[lang] ?? versions[DEFAULT_LANG] ?? Object.values(versions)[0];
+  const fallback = FALLBACK[lang];
+  return versions[lang] ?? (fallback && versions[fallback]) ?? versions[DEFAULT_LANG] ?? Object.values(versions)[0];
 }
 
 /** Released doors: src/content/days/NN[.lang].md, with their files in public/days/NN/. */
@@ -65,7 +66,7 @@ function loadReleased(): ContentMap {
   }) as Record<string, string>;
   const doors: ContentMap = {};
   for (const [path, raw] of Object.entries(files)) {
-    const door = Number(path.match(/\/(\d+)(?:\.[a-z]{2})?\.md$/)?.[1]);
+    const door = Number(path.match(/\/(\d+)(?:\.[a-z]+)?\.md$/)?.[1]);
     const lang = fileLang(path);
     if (!door || !lang) continue;
     const pad = String(door).padStart(2, '0');

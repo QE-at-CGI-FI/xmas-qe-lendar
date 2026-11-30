@@ -14,7 +14,7 @@ const files = import.meta.glob('../../upcoming/*/index*.md', {
 
 export const draftDoors: ContentMap = {};
 for (const [path, raw] of Object.entries(files)) {
-  const folder = path.match(/upcoming\/(\d+)\/index(?:\.[a-z]{2})?\.md$/)?.[1];
+  const folder = path.match(/upcoming\/(\d+)\/index(?:\.[a-z]+)?\.md$/)?.[1];
   const door = Number(folder);
   const lang = fileLang(path);
   if (!door || !lang) continue;

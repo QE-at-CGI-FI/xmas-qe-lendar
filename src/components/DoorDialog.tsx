@@ -1,7 +1,7 @@
 import { useEffect, useRef } from 'react';
 import { NEW_YEAR_DOOR } from '../lib/calendar';
 import type { DoorContent } from '../lib/content';
-import { doorDate, useI18n } from '../lib/i18n';
+import { doorDate, MESSAGES, useI18n } from '../lib/i18n';
 
 interface DoorDialogProps {
   door: number | null;
@@ -49,7 +49,7 @@ export function DoorDialog({ door, content, onClose }: DoorDialogProps) {
           {content ? (
             <>
               {otherLanguage && <p className="dialog__notice">{t.onlyAvailable(t.inLanguage[otherLanguage])}</p>}
-              <div lang={content.lang}>
+              <div lang={MESSAGES[content.lang].htmlLang}>
                 <h2 id="dialog-title">{content.title}</h2>
                 {/* Content is authored by the team in this repo, so it is trusted. */}
                 <div className="prose" dangerouslySetInnerHTML={{ __html: content.html }} />

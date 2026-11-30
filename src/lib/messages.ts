@@ -5,15 +5,24 @@
  * Translations were drafted with AI: native speakers, please review!
  */
 
+/** The languages in the language switcher. */
 export const LANGS = ['fi', 'en', 'sv', 'fr'] as const;
-export type Lang = (typeof LANGS)[number];
+/** Hidden languages: not in the switcher, only reachable with a link like ?lang=savo. */
+export const HIDDEN_LANGS = ['savo'] as const;
+export const ALL_LANGS = [...LANGS, ...HIDDEN_LANGS] as const;
+export type Lang = (typeof ALL_LANGS)[number];
 export const DEFAULT_LANG: Lang = 'en';
+
+/** When a door has no version in a language, try these before the English original. */
+export const FALLBACK: Partial<Record<Lang, Lang>> = { savo: 'fi' };
 
 export interface Messages {
   /** Language name in the language itself, for the switcher. */
   nativeName: string;
   /** BCP 47 locale for dates. */
   locale: string;
+  /** BCP 47 tag for the lang attribute, so browsers and screen readers know the language. */
+  htmlLang: string;
   /** "in English" etc., as used in this language's sentences. */
   inLanguage: Record<Lang, string>;
   languagePicker: string;
@@ -59,7 +68,8 @@ export interface Messages {
 const en: Messages = {
   nativeName: 'English',
   locale: 'en-GB',
-  inLanguage: { fi: 'in Finnish', en: 'in English', sv: 'in Swedish', fr: 'in French' },
+  htmlLang: 'en',
+  inLanguage: { fi: 'in Finnish', en: 'in English', sv: 'in Swedish', fr: 'in French', savo: 'in Savonian' },
   languagePicker: 'Language',
 
   eyebrow: 'Quality Engineering Finland presents',
@@ -102,7 +112,8 @@ const en: Messages = {
 const fi: Messages = {
   nativeName: 'Suomi',
   locale: 'fi-FI',
-  inLanguage: { fi: 'suomeksi', en: 'englanniksi', sv: 'ruotsiksi', fr: 'ranskaksi' },
+  htmlLang: 'fi',
+  inLanguage: { fi: 'suomeksi', en: 'englanniksi', sv: 'ruotsiksi', fr: 'ranskaksi', savo: 'savoksi' },
   languagePicker: 'Kieli',
 
   eyebrow: 'Quality Engineering Finland esittää',
@@ -145,7 +156,8 @@ const fi: Messages = {
 const sv: Messages = {
   nativeName: 'Svenska',
   locale: 'sv-FI',
-  inLanguage: { fi: 'på finska', en: 'på engelska', sv: 'på svenska', fr: 'på franska' },
+  htmlLang: 'sv',
+  inLanguage: { fi: 'på finska', en: 'på engelska', sv: 'på svenska', fr: 'på franska', savo: 'på savolaxiska' },
   languagePicker: 'Språk',
 
   eyebrow: 'Quality Engineering Finland presenterar',
@@ -188,7 +200,8 @@ const sv: Messages = {
 const fr: Messages = {
   nativeName: 'Français',
   locale: 'fr-FR',
-  inLanguage: { fi: 'en finnois', en: 'en anglais', sv: 'en suédois', fr: 'en français' },
+  htmlLang: 'fr',
+  inLanguage: { fi: 'en finnois', en: 'en anglais', sv: 'en suédois', fr: 'en français', savo: 'en savonien' },
   languagePicker: 'Langue',
 
   eyebrow: 'Quality Engineering Finland présente',
@@ -228,4 +241,49 @@ const fr: Messages = {
   daysUnit: 'j',
 };
 
-export const MESSAGES: Record<Lang, Messages> = { fi, en, sv, fr };
+/** Savo dialect: a hidden language, reachable only with ?lang=savo. Doors fall back to Finnish. */
+const savo: Messages = {
+  nativeName: 'Savo',
+  locale: 'fi-FI',
+  htmlLang: 'fi-x-savo',
+  inLanguage: { fi: 'suomeksi', en: 'englanniksi', sv: 'ruotsiksi', fr: 'ranskaksi', savo: 'savoksi' },
+  languagePicker: 'Kieli',
+
+  eyebrow: 'Quality Engineering Finland pistää esille',
+  slogan: 'Täysin automoattinen, syvästi inhimillinen',
+  intro:
+    'Joulukuu täänä oevalluksija, inspiroatiota ja ohjelmistoälyä meijän AI Application Testing -porukalta ja CGI:n quality engineering -väeltä Suomesta. Uus luukku aukee joka ikinen keskiyö Suomen aekoo.',
+  languages: 'Meijän porukan kielillä:',
+  adventDoors: 'Joulukalenterin luukut 1.–24. joulukuuta',
+  newYearSection: 'Uuvenvuojen luukku, 1. tammikuuta',
+  christmas: 'Joulu',
+  newYear: 'Uus vuos',
+  afterChristmas: 'Joulun jälkeen malta vielä vähäsen… uutena vuonna bar-b-QE!',
+  today: 'Tänäpänä',
+  footer: 'Huolella väkertännä CGI Quality Engineering Finland',
+  whoWeAre: 'Ketä myö ollaan',
+  buildersTitle: 'Kalenterin väkertäjät',
+
+  door: (n) => `Luukku ${n}`,
+  doorLocked: (n, date) => `Luukku ${n}, aukee ${date} keskiyöllä Suomen aekoo`,
+  openedSuffix: ', avattu',
+  comingSoonSuffix: ', tulloo kohta',
+  lockedTooltip: (date) => `Aukee ${date} kello 00.00 Suomen aekoo`,
+  newYearDoor: 'Uuvenvuojen luukku',
+  newYearOpen: 'Hyvvee uutta vuotta! Avvoo minut',
+  newYearWait: 'Viimeine luukku, oottelun perästä',
+
+  draft: 'Luonnos',
+  close: 'Pane kiinni',
+  wrappingTitle: 'Tontut kiärii tätä vielä pakettiin',
+  wrappingBody: 'Luukku on auki, vuan sisältö ee oo vielä täällä. Kahoppa uuvestaan vähän ajan perästä!',
+  onlyAvailable: (inLanguage) => `Tämä luukku löötyy vuan ${inLanguage}.`,
+
+  firstDoor: 'Ensimmäine luukku',
+  barbqeDoor: 'bar-b-QE-luukku',
+  opensIn: (what) => [`${what} aukee `, ' piästä'],
+  allOpen: 'Kaekki luukut on auki. Kiitoksija, jotta ootitte meijän kansa, ja hyvvee uutta vuotta!',
+  daysUnit: 'pv',
+};
+
+export const MESSAGES: Record<Lang, Messages> = { fi, en, sv, fr, savo };

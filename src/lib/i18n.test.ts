@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { detectLang, doorDate, LANGS, MESSAGES } from './i18n';
+import { ALL_LANGS, detectLang, doorDate, MESSAGES } from './i18n';
 import { fileLang, pickVersion, type DoorContent } from './content';
 
 describe('language detection', () => {
@@ -17,12 +17,17 @@ describe('language detection', () => {
   it('ignores languages we do not have', () => {
     expect(detectLang('?lang=de', 'xx', ['ja'])).toBe('en');
   });
+
+  it('opens the hidden Savo version only with ?lang=savo, never from the browser language', () => {
+    expect(detectLang('?lang=savo', null, ['en-GB'])).toBe('savo');
+    expect(detectLang('', null, ['savo', 'fi-FI'])).toBe('fi');
+  });
 });
 
 describe('translations', () => {
-  it('have every text, non-empty, in all four languages', () => {
+  it('have every text, non-empty, in every language, hidden ones included', () => {
     const keys = Object.keys(MESSAGES.en);
-    for (const lang of LANGS) {
+    for (const lang of ALL_LANGS) {
       expect(Object.keys(MESSAGES[lang]).sort()).toEqual([...keys].sort());
       for (const [key, value] of Object.entries(MESSAGES[lang])) {
         if (typeof value === 'string') expect(value, `${lang}.${key}`).not.toBe('');
@@ -55,6 +60,13 @@ describe('door content per language', () => {
     expect(pickVersion({ en: version('en'), fi: version('fi') }, 'fr')?.lang).toBe('en');
     expect(pickVersion({ fi: version('fi') }, 'sv')?.lang).toBe('fi');
     expect(pickVersion(undefined, 'fi')).toBeUndefined();
+  });
+
+  it('shows Savo readers the Savo version, otherwise the Finnish one, otherwise English', () => {
+    expect(pickVersion({ en: version('en'), fi: version('fi'), savo: version('savo') }, 'savo')?.lang).toBe('savo');
+    expect(pickVersion({ en: version('en'), fi: version('fi') }, 'savo')?.lang).toBe('fi');
+    expect(pickVersion({ en: version('en') }, 'savo')?.lang).toBe('en');
+    expect(fileLang('../content/days/01.savo.md')).toBe('savo');
   });
 });
 

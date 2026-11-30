@@ -1,13 +1,13 @@
 import { createContext, useCallback, useContext, useEffect, useState } from 'react';
 import { NEW_YEAR_DOOR, TIME_ZONE, unlockTime } from './calendar';
-import { DEFAULT_LANG, LANGS, MESSAGES, type Lang, type Messages } from './messages';
+import { ALL_LANGS, DEFAULT_LANG, LANGS, MESSAGES, type Lang, type Messages } from './messages';
 
-export { LANGS, MESSAGES, type Lang, type Messages };
+export { ALL_LANGS, LANGS, MESSAGES, type Lang, type Messages };
 
 const LANG_KEY = 'xmas-qe-lendar:lang';
 
 export function isLang(value: unknown): value is Lang {
-  return typeof value === 'string' && (LANGS as readonly string[]).includes(value);
+  return typeof value === 'string' && (ALL_LANGS as readonly string[]).includes(value);
 }
 
 /**
@@ -21,7 +21,7 @@ export function detectLang(search: string, stored: string | null, browserLanguag
   if (isLang(stored)) return stored;
   for (const tag of browserLanguages) {
     const base = tag.toLowerCase().split('-')[0];
-    if (isLang(base)) return base;
+    if ((LANGS as readonly string[]).includes(base)) return base as Lang;
   }
   return DEFAULT_LANG;
 }
@@ -65,7 +65,7 @@ export function useLangState(): I18n {
   );
 
   useEffect(() => {
-    document.documentElement.lang = lang;
+    document.documentElement.lang = MESSAGES[lang].htmlLang;
   }, [lang]);
 
   const setLang = useCallback((next: Lang) => {
