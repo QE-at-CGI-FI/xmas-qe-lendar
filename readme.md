@@ -10,15 +10,24 @@ Count down to Christmas, brought by CGI QE FI. 24 days of insights, inspiration 
 
 A single-page React app (Vite + TypeScript). There are 24 doors for 1–24 December, then a gap, then one last door for **1 January**: the bar-b-QE. Each door unlocks at **00:00 Finnish time** (`Europe/Helsinki`, which is EET, UTC+2, in December). The viewer's own timezone doesn't matter, and an open page unlocks the door at midnight without a reload.
 
-Unreleased content **never goes into git**. It lives in the gitignored `upcoming/` folder on your machine until you release it, normally the day before its door opens.
+Unreleased content **never goes into this public repo**. It lives in the private repo `QE-at-CGI-FI/xmas-qe-lendar-upcoming`, cloned into the gitignored `upcoming/` folder, until its door is released.
 
 ```
-upcoming/12/index.md      ← local draft (gitignored), plus any images next to it
+upcoming/12/index.md      ← draft in the private repo, plus any images next to it
 src/content/days/12.md    ← released door content (committed)
 public/days/12/           ← released door images and files (committed)
 ```
 
 If a door has opened but its content hasn't been released yet, it says the elves are still wrapping it.
+
+### Automatic release every evening
+
+Every evening at about **23:05 and 23:40 Finnish time**, the pipeline fetches the private repo, releases the doors that open at the next midnight (`npm run release -- --due`), commits them to this repo and publishes. A door is released only when `draft: true` has been removed from all of its files. So: finish the door, remove that line, commit and push in `upcoming/`, and go to sleep.
+
+- Two runs, off the top of the hour, because GitHub may delay or drop scheduled runs when it's busy. The second run finds nothing new if the first one worked.
+- Already released doors are refreshed from the private repo on every run, so fixes pushed there reach the live site too.
+- In a hurry? **Actions → Deploy to GitHub Pages → Run workflow** releases whatever is due and publishes, from anywhere, phone included.
+- The pipeline reads the private repo with a fine-grained token stored as the secret `UPCOMING_TOKEN` (read-only access to that one repo's contents). If it is missing or expired, the evening runs fail and GitHub emails you.
 
 ## Writing a door
 
@@ -39,6 +48,7 @@ The calendar speaks Finnish, English, Swedish and French: the languages of our t
 
 - Page texts live in `src/lib/messages.ts`. The translations were drafted with AI, so native speakers, please review them!
 - `index.md` is a door's English original. Translations go next to it as `index.fi.md`, `index.sv.md` and `index.fr.md`. A door without a translation shows the original, with a note saying which language it is in.
+- A hidden Savo dialect version opens only with `?lang=savo`: it isn't in the switcher and never follows the browser language. Page texts are in Savo, doors use `index.savo.md` when there is one, and otherwise the Finnish version.
 
 ## Day-to-day
 
@@ -46,7 +56,8 @@ The calendar speaks Finnish, English, Swedish and French: the languages of our t
 npm install
 npm run dev                     # http://localhost:5173
 npm test                        # unlock-time tests
-npm run release -- 12           # move door 12 from upcoming/ into the app, then commit & push
+npm run release -- 12           # release door 12 by hand, then commit & push
+npm run release -- --due        # what the evening pipeline runs: every finished door that's due
 ```
 
 Local preview helpers (dev server only, ignored in production):

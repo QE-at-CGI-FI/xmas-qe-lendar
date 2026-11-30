@@ -4,9 +4,16 @@ on:
   push:
     branches: [main]
   workflow_dispatch:
+  # Automatic release of the next day's door, shortly before midnight Finnish time.
+  # Cron runs in UTC; Finland is UTC+2 in December, so these are 23:05 and 23:40.
+  # Two runs (off the busy top of the hour) because a scheduled run can be
+  # delayed or dropped. The second run finds nothing new if the first one worked.
+  schedule:
+    - cron: '5,40 21 30 11 *'
+    - cron: '5,40 21 1-31 12 *'
 
 permissions:
-  contents: read
+  contents: write # to commit released doors back to this repo
   pages: write
   id-token: write
 
@@ -17,22 +24,76 @@ concurrency:
 jobs:
   build:
     runs-on: ubuntu-latest
+    outputs:
+      publish: ${{ steps.publish.outputs.publish }}
+    env:
+      HAS_UPCOMING: ${{ secrets.UPCOMING_TOKEN != '' }}
     steps:
       - uses: actions/checkout@v7
       - uses: actions/setup-node@v7
         with:
           node-version: 24
           cache: npm
-      - run: npm ci
-      - run: npm test
-      - run: npm run build
-      - uses: actions/configure-pages@v6
-      - uses: actions/upload-pages-artifact@v5
+
+      # Unreleased doors live in the private xmas-qe-lendar-upcoming repo.
+      - name: Check access to upcoming doors
+        if: env.HAS_UPCOMING != 'true' && github.event_name == 'schedule'
+        run: |
+          echo "::error::The UPCOMING_TOKEN secret is missing, so no doors can be released automatically."
+          exit 1
+      - name: Fetch upcoming doors
+        if: env.HAS_UPCOMING == 'true'
+        uses: actions/checkout@v7
+        with:
+          repository: QE-at-CGI-FI/xmas-qe-lendar-upcoming
+          token: ${{ secrets.UPCOMING_TOKEN }}
+          path: upcoming
+          persist-credentials: false
+
+      - name: Release doors that open within the next 2 hours
+        id: release
+        if: env.HAS_UPCOMING == 'true'
+        run: |
+          node scripts/release.mjs --due
+          git add src/content/days public/days
+          if git diff --cached --quiet; then
+            echo "Nothing new to release."
+            echo "changed=false" >> "$GITHUB_OUTPUT"
+          else
+            git config user.name "github-actions[bot]"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git commit -m "Release due doors (automatic)" -m "$(git diff --cached --name-only)"
+            git pull --rebase --quiet
+            git push
+            echo "changed=true" >> "$GITHUB_OUTPUT"
+          fi
+
+      # Scheduled runs publish only when they released something.
+      - name: Decide whether to publish
+        id: publish
+        run: |
+          if [ "${{ github.event_name }}" != "schedule" ] || [ "${{ steps.release.outputs.changed }}" = "true" ]; then
+            echo "publish=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "publish=false" >> "$GITHUB_OUTPUT"
+          fi
+
+      - if: steps.publish.outputs.publish == 'true'
+        run: npm ci
+      - if: steps.publish.outputs.publish == 'true'
+        run: npm test
+      - if: steps.publish.outputs.publish == 'true'
+        run: npm run build
+      - if: steps.publish.outputs.publish == 'true'
+        uses: actions/configure-pages@v6
+      - if: steps.publish.outputs.publish == 'true'
+        uses: actions/upload-pages-artifact@v5
         with:
           path: dist
 
   deploy:
     needs: build
+    if: needs.build.outputs.publish == 'true'
     runs-on: ubuntu-latest
     environment:
       name: github-pages
