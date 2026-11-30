@@ -17,7 +17,7 @@ export const CONTRIBUTORS: Contributor[] = [
   { name: 'Jouni Lindman', title: 'Test Lead at CGI' },
   { name: 'Iina Honkala', title: 'Testing Specialist at CGI' },
   { name: 'Pirjo Jurvanen', title: 'Test Lead at CGI' },
-  { name: 'Veli-Matti Ahlgren', title: 'Testing Specialist at CGI' },
+  { name: 'Veli-Matti Ahlroth', title: 'Testing Specialist at CGI' },
   { name: 'Juha Vanhanen', title: 'Testing Specialist at CGI' },
 ];
 
