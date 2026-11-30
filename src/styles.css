@@ -811,6 +811,80 @@ h1 {
   color: var(--white);
 }
 
+/* A small embedded video, e.g. a live feed, beside the text on wide screens. */
+.prose .video-figure {
+  float: right;
+  width: min(45%, 320px);
+  margin: 4px 0 12px 20px;
+}
+
+.prose .video {
+  display: block;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  border: 0;
+  border-radius: 10px;
+  background: var(--navy);
+}
+
+.prose figcaption {
+  margin-top: 6px;
+  font-size: 0.8rem;
+  color: #4a4f66;
+}
+
+@media (max-width: 600px) {
+  .prose .video-figure {
+    float: none;
+    width: 100%;
+    margin: 0 0 16px;
+  }
+}
+
+.prose table {
+  display: block;
+  max-width: 100%;
+  overflow-x: auto;
+  border-collapse: collapse;
+  margin: 12px 0;
+}
+
+.prose th,
+.prose td {
+  padding: 6px 12px;
+  border-bottom: 1px solid #e6e6ee;
+  text-align: left;
+}
+
+.prose td:last-child {
+  letter-spacing: 0.1em;
+  white-space: nowrap;
+}
+
+@media (max-width: 600px) {
+  .prose th,
+  .prose td {
+    padding: 6px 6px;
+  }
+
+  .prose td:last-child {
+    letter-spacing: 0;
+    font-size: 0.85rem;
+  }
+}
+
+.prose h2 {
+  clear: both;
+  margin: 24px 0 8px;
+  font-size: 1.25rem;
+}
+
+.prose small {
+  display: block;
+  margin-top: 16px;
+  color: #4a4f66;
+}
+
 .prose blockquote {
   margin: 16px 0;
   padding: 4px 16px;
