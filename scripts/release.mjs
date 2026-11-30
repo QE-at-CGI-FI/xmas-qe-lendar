@@ -5,18 +5,20 @@
  *
  *   npm run release -- 12           release door 12 now, by hand
  *   npm run release -- --due        release every finished door that opens
- *                                   within the next 2 hours (or has opened)
+ *                                   within the next 35 minutes (or has opened)
  *
  *   upcoming/12/index.md      ->  src/content/days/12.md     (English original)
  *   upcoming/12/index.fi.md   ->  src/content/days/12.fi.md  (optional translations: fi, sv, fr, savo)
  *   upcoming/12/<files>       ->  public/days/12/<files>
  *
- * The pipeline runs `--due` every evening shortly before midnight, then commits,
+ * The pipeline runs `--due` every evening at 23:30 Finnish time, then commits,
  * pushes and publishes. By hand: commit and push afterwards. The page itself keeps
  * each door locked until 00:00 Finnish time on its day, so releasing early is fine.
  *
  * Options: --force (release a door still marked draft, by hand only),
- *          --window-hours=N (for --due), --now=2026-12-01T23:10 (for --due, Finnish time).
+ *          --window-minutes=N (for --due, default 35, so a door goes out at 23:30 at the
+ *          earliest, also when someone pushes late in the evening),
+ *          --now=2026-12-01T23:30 (for --due, Finnish time).
  */
 import fs from 'node:fs';
 import path from 'node:path';
@@ -62,8 +64,8 @@ if (args.includes('--due')) {
     console.error('Could not read --now. Use Finnish time like 2026-12-01T23:10.');
     process.exit(1);
   }
-  const windowHours = Number(option('window-hours') ?? 2);
-  const until = now + windowHours * 3600_000;
+  const windowMinutes = Number(option('window-minutes') ?? 35);
+  const until = now + windowMinutes * 60_000;
   let count = 0;
   for (let door = 1; door <= NEW_YEAR_DOOR; door++) {
     if (!exists(door) || unlockTime(door) > until) continue;

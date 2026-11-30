@@ -22,9 +22,10 @@ If a door has opened but its content hasn't been released yet, it says the elves
 
 ### Automatic release every evening
 
-Every evening at about **23:05 and 23:40 Finnish time**, the pipeline fetches the private repo, releases the doors that open at the next midnight (`npm run release -- --due`), commits them to this repo and publishes. A door is released only when `draft: true` has been removed from all of its files. So: finish the door, remove that line, commit and push in `upcoming/`, and go to sleep.
+Every evening at **23:30 Finnish time**, the pipeline fetches the private repo, releases the doors that open at the next midnight (`npm run release -- --due`), commits them to this repo and publishes. A door is released only when `draft: true` has been removed from all of its files. So: finish the door, remove that line, commit and push in `upcoming/`, and go to sleep.
 
-- Two runs, off the top of the hour, because GitHub may delay or drop scheduled runs when it's busy. The second run finds nothing new if the first one worked.
+- A backup run at 23:45, because GitHub may delay or drop scheduled runs when it's busy. It finds nothing new if the 23:30 run worked.
+- A door is never released before 23:25 on the evening before it opens, not even by a push or a manual run earlier in the day.
 - Already released doors are refreshed from the private repo on every run, so fixes pushed there reach the live site too.
 - In a hurry? **Actions → Deploy to GitHub Pages → Run workflow** releases whatever is due and publishes, from anywhere, phone included.
 - The pipeline reads the private repo with a fine-grained token stored as the secret `UPCOMING_TOKEN` (read-only access to that one repo's contents). If it is missing or expired, the evening runs fail and GitHub emails you.

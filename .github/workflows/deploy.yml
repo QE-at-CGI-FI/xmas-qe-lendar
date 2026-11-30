@@ -4,13 +4,14 @@ on:
   push:
     branches: [main]
   workflow_dispatch:
-  # Automatic release of the next day's door, shortly before midnight Finnish time.
-  # Cron runs in UTC; Finland is UTC+2 in December, so these are 23:05 and 23:40.
-  # Two runs (off the busy top of the hour) because a scheduled run can be
-  # delayed or dropped. The second run finds nothing new if the first one worked.
+  # Automatic release of the next day's door at 23:30 Finnish time.
+  # Cron runs in UTC; Finland is UTC+2 in December, so these are 23:30 and 23:45.
+  # The 23:45 run is a backup, because a scheduled run can be delayed or dropped;
+  # it finds nothing new if the 23:30 one worked. Doors are never released before
+  # 23:25 (release.mjs --due looks 35 minutes ahead).
   schedule:
-    - cron: '5,40 21 30 11 *'
-    - cron: '5,40 21 1-31 12 *'
+    - cron: '30,45 21 30 11 *'
+    - cron: '30,45 21 1-31 12 *'
 
 permissions:
   contents: write # to commit released doors back to this repo
@@ -50,7 +51,7 @@ jobs:
           path: upcoming
           persist-credentials: false
 
-      - name: Release doors that open within the next 2 hours
+      - name: Release doors that open within the next 35 minutes
         id: release
         if: env.HAS_UPCOMING == 'true'
         run: |
