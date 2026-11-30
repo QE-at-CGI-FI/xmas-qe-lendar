@@ -67,6 +67,6 @@ describe('contributors list', () => {
     const mixed = shuffle(names, random);
     expect([...mixed].sort()).toEqual([...names].sort());
     expect(mixed).not.toEqual(names);
-    expect(names).toHaveLength(13);
+    expect(names).toHaveLength(14);
   });
 });
