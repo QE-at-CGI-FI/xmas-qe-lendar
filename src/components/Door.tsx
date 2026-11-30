@@ -11,9 +11,11 @@ interface DoorProps {
   isOpened: boolean;
   justUnlocked: boolean;
   onOpen: () => void;
+  /** Clicks on a locked door; seven in a row start the easter egg. */
+  onLockedClick?: () => void;
 }
 
-export function Door({ door, unlocked, hasContent, isToday, isOpened, justUnlocked, onOpen }: DoorProps) {
+export function Door({ door, unlocked, hasContent, isToday, isOpened, justUnlocked, onOpen, onLockedClick }: DoorProps) {
   const { t, lang } = useI18n();
   const [wiggle, setWiggle] = useState(false);
   const isNewYear = door === NEW_YEAR_DOOR;
@@ -41,6 +43,7 @@ export function Door({ door, unlocked, hasContent, isToday, isOpened, justUnlock
     } else {
       setWiggle(true);
       window.setTimeout(() => setWiggle(false), 500);
+      onLockedClick?.();
     }
   };
 

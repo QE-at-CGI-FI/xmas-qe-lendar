@@ -9,6 +9,7 @@ import { DoorDialog } from './components/DoorDialog';
 import { LanguageSwitcher } from './components/LanguageSwitcher';
 import { GoldDefs } from './components/Bow';
 import { ContributorsDialog } from './components/ContributorsDialog';
+import { JingleEgg, useJingleEgg } from './components/JingleEgg';
 import cgiLogo from '../CGI_logo.png';
 
 const JUST_UNLOCKED_MS = 6000;
@@ -24,6 +25,7 @@ export default function App() {
   const [showContributors, setShowContributors] = useState(false);
   const [contributorsKey, setContributorsKey] = useState(0);
   const [justUnlocked, setJustUnlocked] = useState<Set<number>>(new Set());
+  const egg = useJingleEgg();
 
   // Local preview of unreleased drafts: `npm run dev`, then add ?drafts to the URL.
   useEffect(() => {
@@ -61,6 +63,7 @@ export default function App() {
       setOpenDoor(door);
       if (contents[door]) markOpened(door);
     },
+    onLockedClick: () => egg.onLockedClick(door),
   });
 
   return (
@@ -135,6 +138,8 @@ export default function App() {
         />
 
         <ContributorsDialog key={contributorsKey} open={showContributors} onClose={() => setShowContributors(false)} />
+
+        <JingleEgg playing={egg.playing} onStop={egg.stop} />
       </div>
     </I18nContext.Provider>
   );

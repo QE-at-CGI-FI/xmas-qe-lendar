@@ -63,6 +63,10 @@ export interface Messages {
   opensIn: (what: string) => [string, string];
   allOpen: string;
   daysUnit: string;
+
+  /** The Jingle Bells easter egg. */
+  eggPlaying: string;
+  eggStop: string;
 }
 
 const en: Messages = {
@@ -107,6 +111,8 @@ const en: Messages = {
   opensIn: (what) => [`${what} opens in `, ''],
   allOpen: 'All doors are open. Thank you for counting down with us, and happy new year!',
   daysUnit: 'd',
+  eggPlaying: 'Jingle Bells, for persistent testers',
+  eggStop: 'Stop',
 };
 
 const fi: Messages = {
@@ -151,6 +157,8 @@ const fi: Messages = {
   opensIn: (what) => [`${what} aukeaa `, ' kuluttua'],
   allOpen: 'Kaikki luukut ovat auki. Kiitos, että odotit kanssamme, ja hyvää uutta vuotta!',
   daysUnit: 'pv',
+  eggPlaying: 'Jingle Bells sinnikkäille testaajille',
+  eggStop: 'Pysäytä',
 };
 
 const sv: Messages = {
@@ -195,6 +203,8 @@ const sv: Messages = {
   opensIn: (what) => [`${what} öppnas om `, ''],
   allOpen: 'Alla luckor är öppna. Tack för att du räknade ner med oss, och gott nytt år!',
   daysUnit: 'd',
+  eggPlaying: 'Jingle Bells för envisa testare',
+  eggStop: 'Stoppa',
 };
 
 const fr: Messages = {
@@ -239,6 +249,8 @@ const fr: Messages = {
   opensIn: (what) => [`${what} s'ouvre dans `, ''],
   allOpen: "Toutes les cases sont ouvertes. Merci d'avoir compté avec nous, et bonne année !",
   daysUnit: 'j',
+  eggPlaying: 'Jingle Bells, pour les testeurs persévérants',
+  eggStop: 'Arrêter',
 };
 
 /** Savo dialect: a hidden language, reachable only with ?lang=savo. Doors fall back to Finnish. */
@@ -284,6 +296,8 @@ const savo: Messages = {
   opensIn: (what) => [`${what} aukee `, ' piästä'],
   allOpen: 'Kaekki luukut on auki. Kiitoksija, jotta ootitte meijän kansa, ja hyvvee uutta vuotta!',
   daysUnit: 'pv',
+  eggPlaying: 'Jingle Bells sitkeille testoojille',
+  eggStop: 'Seis',
 };
 
 export const MESSAGES: Record<Lang, Messages> = { fi, en, sv, fr, savo };

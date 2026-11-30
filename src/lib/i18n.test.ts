@@ -82,3 +82,34 @@ describe('contributors list', () => {
     expect(names).toHaveLength(14);
   });
 });
+
+describe('Jingle Bells easter egg', () => {
+  it('starts on the Konami code, also after a wrong start, with any letter case', async () => {
+    const { KONAMI, createSequenceMatcher } = await import('./easterEgg');
+    const matches = createSequenceMatcher(KONAMI);
+    const typed = ['x', 'ArrowUp', ...KONAMI.slice(0, -2), 'B', 'A'].map(matches);
+    expect(typed.at(-1)).toBe(true);
+    expect(typed.slice(0, -1)).not.toContain(true);
+  });
+
+  it('starts on the 7th click in a row on the same locked door, not on mixed or slow clicks', async () => {
+    const { createClickCounter } = await import('./easterEgg');
+    const click = createClickCounter(7, 2500);
+    expect([1, 2, 3, 4, 5, 6].map((i) => click(3, i * 500))).not.toContain(true);
+    expect(click(3, 3500)).toBe(true);
+
+    const mixed = createClickCounter(7, 2500);
+    const doors = [3, 3, 3, 9, 3, 3, 3, 3];
+    expect(doors.map((d, i) => mixed(d, i * 500))).not.toContain(true);
+
+    const slow = createClickCounter(7, 2500);
+    expect(Array.from({ length: 7 }, (_, i) => slow(3, i * 3000))).not.toContain(true);
+  });
+
+  it('plays the whole Jingle Bells chorus twice, about 20 seconds', async () => {
+    const { MELODY, TUNE_SECONDS } = await import('./easterEgg');
+    expect(MELODY.reduce((sum, [, beats]) => sum + beats, 0)).toBe(64);
+    expect(TUNE_SECONDS).toBeGreaterThan(18);
+    expect(TUNE_SECONDS).toBeLessThan(26);
+  });
+});
