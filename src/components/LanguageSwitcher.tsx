@@ -13,7 +13,8 @@ export function LanguageSwitcher() {
           lang={MESSAGES[code].htmlLang}
           className="lang-switcher__option"
           aria-pressed={code === lang}
-          aria-label={MESSAGES[code].nativeName}
+          // Visible code first, so the name contains what is on screen (WCAG 2.5.3).
+          aria-label={`${code.toUpperCase()} ${MESSAGES[code].nativeName}`}
           title={MESSAGES[code].nativeName}
           onClick={() => setLang(code)}
         >

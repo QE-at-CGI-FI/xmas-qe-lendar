@@ -33,9 +33,15 @@ export function Door({ door, unlocked, hasContent, isToday, isOpened, justUnlock
     .filter(Boolean)
     .join(' ');
 
-  const label = !unlocked
-    ? t.doorLocked(door, date)
-    : `${t.door(door)}, ${date}${isOpened ? t.openedSuffix : ''}${hasContent ? '' : t.comingSoonSuffix}`;
+  // The accessible name must contain the visible text (WCAG 2.5.3 Label in Name),
+  // so voice control users can say what they see: "Today", "bar-b-QE".
+  const status = unlocked ? `${isOpened ? t.openedSuffix : ''}${hasContent ? '' : t.comingSoonSuffix}` : '';
+  // The new year door is named by its visible text; its status is added as hidden text.
+  const label = isNewYear
+    ? undefined
+    : !unlocked
+      ? t.doorLocked(door, date)
+      : `${t.door(door)}${isToday ? `, ${t.today}` : ''}, ${date}${status}`;
 
   const handleClick = () => {
     if (unlocked) {
@@ -63,12 +69,14 @@ export function Door({ door, unlocked, hasContent, isToday, isOpened, justUnlock
             bar-b-QE
           </span>
           <span className="door__hint">{unlocked ? t.newYearOpen : t.newYearWait}</span>
+          {status && <span className="sr-only">{status}</span>}
         </>
       ) : (
         <>
           {state === 'ready' && <Bow />}
           <span className="door__number">{door}</span>
-          {isToday && unlocked && <span className="door__badge">{t.today}</span>}
+          {/* The space keeps the visible text "12 Today", not "12Today", for Label in Name. */}
+          {isToday && unlocked && <> <span className="door__badge">{t.today}</span></>}
         </>
       )}
       {!unlocked && (

@@ -1,0 +1,320 @@
+{
+  "tool": "axe-core via @axe-core/playwright",
+  "tags": [
+    "wcag2a",
+    "wcag2aa",
+    "wcag21a",
+    "wcag21aa",
+    "wcag22aa",
+    "best-practice"
+  ],
+  "base": "http://localhost:5173/",
+  "results": [
+    {
+      "scenario": "before-december-en",
+      "url": "http://localhost:5173/?lang=en&now=2026-11-30T12:00:00",
+      "violations": [],
+      "incomplete": [],
+      "passes": 36,
+      "consoleErrors": []
+    },
+    {
+      "scenario": "dec-12-en",
+      "url": "http://localhost:5173/?lang=en&now=2026-12-12T12:00:00",
+      "violations": [],
+      "incomplete": [
+        {
+          "id": "color-contrast",
+          "help": "Elements must meet minimum color contrast ratio thresholds",
+          "nodes": 13
+        }
+      ],
+      "passes": 36,
+      "consoleErrors": []
+    },
+    {
+      "scenario": "dec-12-fi",
+      "url": "http://localhost:5173/?lang=fi&now=2026-12-12T12:00:00",
+      "violations": [],
+      "incomplete": [
+        {
+          "id": "color-contrast",
+          "help": "Elements must meet minimum color contrast ratio thresholds",
+          "nodes": 13
+        }
+      ],
+      "passes": 36,
+      "consoleErrors": []
+    },
+    {
+      "scenario": "dec-12-sv",
+      "url": "http://localhost:5173/?lang=sv&now=2026-12-12T12:00:00",
+      "violations": [],
+      "incomplete": [
+        {
+          "id": "color-contrast",
+          "help": "Elements must meet minimum color contrast ratio thresholds",
+          "nodes": 13
+        }
+      ],
+      "passes": 36,
+      "consoleErrors": []
+    },
+    {
+      "scenario": "dec-12-fr",
+      "url": "http://localhost:5173/?lang=fr&now=2026-12-12T12:00:00",
+      "violations": [],
+      "incomplete": [
+        {
+          "id": "color-contrast",
+          "help": "Elements must meet minimum color contrast ratio thresholds",
+          "nodes": 13
+        }
+      ],
+      "passes": 36,
+      "consoleErrors": []
+    },
+    {
+      "scenario": "dec-12-savo",
+      "url": "http://localhost:5173/?lang=savo&now=2026-12-12T12:00:00",
+      "violations": [],
+      "incomplete": [
+        {
+          "id": "color-contrast",
+          "help": "Elements must meet minimum color contrast ratio thresholds",
+          "nodes": 13
+        }
+      ],
+      "passes": 36,
+      "consoleErrors": []
+    },
+    {
+      "scenario": "new-year-all-open-en",
+      "url": "http://localhost:5173/?lang=en&now=2027-01-01T12:00:00",
+      "violations": [],
+      "incomplete": [
+        {
+          "id": "color-contrast",
+          "help": "Elements must meet minimum color contrast ratio thresholds",
+          "nodes": 24
+        }
+      ],
+      "passes": 36,
+      "consoleErrors": []
+    },
+    {
+      "scenario": "door-1-open-en",
+      "url": "http://localhost:5173/?lang=en&now=2026-12-12T12:00:00",
+      "violations": [
+        {
+          "id": "aria-allowed-attr",
+          "impact": "critical",
+          "help": "Elements must only use supported ARIA attributes",
+          "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/aria-allowed-attr?application=playwright",
+          "wcag": [
+            "wcag2a",
+            "wcag412"
+          ],
+          "thirdParty": true,
+          "nodes": [
+            {
+              "target": "iframe .ytmVideoInfoVideoTitle",
+              "summary": "Fix all of the following:\n  ARIA attribute is not allowed: aria-level=\"2\"",
+              "html": "<a class=\"ytmVideoInfoVideoTitle\" aria-level=\"2\" href=\"https://www.youtube.com/watch?v=FoxvO1kL7Ig\"><span class=\"ytAttributedStringHost ytmVideoInfoLink ytAttributedStringWhiteSpaceNoWrap\" style=\"\">Gä"
+            }
+          ]
+        },
+        {
+          "id": "aria-prohibited-attr",
+          "impact": "serious",
+          "help": "Elements must only use permitted ARIA attributes",
+          "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/aria-prohibited-attr?application=playwright",
+          "wcag": [
+            "wcag2a",
+            "wcag412"
+          ],
+          "thirdParty": true,
+          "nodes": [
+            {
+              "target": "iframe #movie_player",
+              "summary": "Fix all of the following:\n  aria-label attribute cannot be used on \"div\" elements with no valid role attribute.",
+              "html": "<div class=\"html5-video-player ytp-hide-controls ytp-exp-bottom-control-flexbox ytp-modern-caption ytp-livebadge-color unstarted-mode ytp-small-mode\" tabindex=\"\" id=\"movie_player\" data-version=\"/s/pla"
+            }
+          ]
+        },
+        {
+          "id": "button-name",
+          "impact": "critical",
+          "help": "Buttons must have discernible text",
+          "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/button-name?application=playwright",
+          "wcag": [
+            "wcag2a",
+            "wcag412"
+          ],
+          "thirdParty": true,
+          "nodes": [
+            {
+              "target": "iframe .ytmVideoInfoChannelAvatar",
+              "summary": "Fix any of the following:\n  Element does not have inner text that is visible to screen readers\n  aria-label attribute does not exist or is empty\n  aria-labelledby attribute does not exist, references elements that do not exist or references elements that are empty\n  Element has no title attribute\n  Element does not have an implicit (wrapped) <label>\n  Element does not have an explicit <label>\n  Element's default semantics were not overridden with role=\"none\" or role=\"presentation\"",
+              "html": "<button class=\"ytmVideoInfoLink ytmVideoInfoChannelAvatar\"><img class=\"ytCoreImageHost ytmVideoInfoChannelLogo ytCoreImageFillParentHeight ytCoreImageFillParentWidth ytCoreImageContentModeScaleAspectF"
+            }
+          ]
+        }
+      ],
+      "incomplete": [
+        {
+          "id": "color-contrast",
+          "help": "Elements must meet minimum color contrast ratio thresholds",
+          "nodes": 12
+        },
+        {
+          "id": "label-content-name-mismatch",
+          "help": "Elements must have their visible text as part of their accessible name",
+          "nodes": 1
+        }
+      ],
+      "passes": 52,
+      "consoleErrors": []
+    },
+    {
+      "scenario": "door-unreleased-open-en",
+      "url": "http://localhost:5173/?lang=en&now=2026-12-12T12:00:00",
+      "violations": [],
+      "incomplete": [
+        {
+          "id": "label-content-name-mismatch",
+          "help": "Elements must have their visible text as part of their accessible name",
+          "nodes": 1
+        }
+      ],
+      "passes": 20,
+      "consoleErrors": []
+    },
+    {
+      "scenario": "contributors-open-fi",
+      "url": "http://localhost:5173/?lang=fi&now=2026-12-12T12:00:00",
+      "violations": [],
+      "incomplete": [
+        {
+          "id": "label-content-name-mismatch",
+          "help": "Elements must have their visible text as part of their accessible name",
+          "nodes": 1
+        }
+      ],
+      "passes": 23,
+      "consoleErrors": []
+    },
+    {
+      "scenario": "easter-egg-en",
+      "url": "http://localhost:5173/?lang=en&now=2026-12-12T12:00:00",
+      "violations": [],
+      "incomplete": [
+        {
+          "id": "color-contrast",
+          "help": "Elements must meet minimum color contrast ratio thresholds",
+          "nodes": 13
+        }
+      ],
+      "passes": 36,
+      "consoleErrors": []
+    },
+    {
+      "scenario": "door-3-open-en",
+      "url": "http://localhost:5173/?lang=en&now=2026-12-03T12:00:00&drafts",
+      "violations": [],
+      "incomplete": [
+        {
+          "id": "label-content-name-mismatch",
+          "help": "Elements must have their visible text as part of their accessible name",
+          "nodes": 1
+        }
+      ],
+      "passes": 31,
+      "consoleErrors": []
+    },
+    {
+      "scenario": "door-3-open-fi",
+      "url": "http://localhost:5173/?lang=fi&now=2026-12-03T12:00:00&drafts",
+      "violations": [],
+      "incomplete": [
+        {
+          "id": "label-content-name-mismatch",
+          "help": "Elements must have their visible text as part of their accessible name",
+          "nodes": 1
+        }
+      ],
+      "passes": 31,
+      "consoleErrors": []
+    },
+    {
+      "scenario": "door-3-open-sv",
+      "url": "http://localhost:5173/?lang=sv&now=2026-12-03T12:00:00&drafts",
+      "violations": [],
+      "incomplete": [
+        {
+          "id": "label-content-name-mismatch",
+          "help": "Elements must have their visible text as part of their accessible name",
+          "nodes": 1
+        }
+      ],
+      "passes": 31,
+      "consoleErrors": []
+    },
+    {
+      "scenario": "door-3-open-fr",
+      "url": "http://localhost:5173/?lang=fr&now=2026-12-03T12:00:00&drafts",
+      "violations": [],
+      "incomplete": [
+        {
+          "id": "label-content-name-mismatch",
+          "help": "Elements must have their visible text as part of their accessible name",
+          "nodes": 1
+        }
+      ],
+      "passes": 31,
+      "consoleErrors": []
+    },
+    {
+      "scenario": "door-3-open-savo",
+      "url": "http://localhost:5173/?lang=savo&now=2026-12-03T12:00:00&drafts",
+      "violations": [],
+      "incomplete": [
+        {
+          "id": "label-content-name-mismatch",
+          "help": "Elements must have their visible text as part of their accessible name",
+          "nodes": 1
+        }
+      ],
+      "passes": 31,
+      "consoleErrors": []
+    },
+    {
+      "scenario": "mobile-dec-12-en",
+      "url": "http://localhost:5173/?lang=en&now=2026-12-12T12:00:00",
+      "violations": [],
+      "incomplete": [
+        {
+          "id": "color-contrast",
+          "help": "Elements must meet minimum color contrast ratio thresholds",
+          "nodes": 13
+        }
+      ],
+      "passes": 36,
+      "consoleErrors": []
+    },
+    {
+      "scenario": "dark-reduced-motion-en",
+      "url": "http://localhost:5173/?lang=en&now=2026-12-12T12:00:00",
+      "violations": [],
+      "incomplete": [
+        {
+          "id": "color-contrast",
+          "help": "Elements must meet minimum color contrast ratio thresholds",
+          "nodes": 13
+        }
+      ],
+      "passes": 36,
+      "consoleErrors": []
+    }
+  ]
+}
