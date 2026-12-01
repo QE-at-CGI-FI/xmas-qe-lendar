@@ -314,7 +314,9 @@ h1 {
 }
 
 .door__number {
-  font-size: clamp(1.8rem, 4.5vw, 2.6rem);
+  /* Capped by the door's width (cqi), so a two-digit number still fits the
+     gift's open corner when the text size is enlarged (WCAG 1.4.4). */
+  font-size: min(clamp(1.8rem, 4.5vw, 2.6rem), 55cqi);
   font-weight: 700;
   line-height: 1;
 }
@@ -589,15 +591,20 @@ h1 {
 
 .interlude__line {
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
   justify-content: center;
-  gap: 14px;
+  gap: 4px 14px;
   margin: 0;
   color: var(--lavender);
   font-size: 0.8rem;
   font-weight: 700;
   letter-spacing: 0.18em;
   text-transform: uppercase;
+}
+
+.interlude__line span {
+  white-space: nowrap;
 }
 
 .interlude__line .dots {
