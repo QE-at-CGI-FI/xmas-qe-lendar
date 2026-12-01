@@ -237,8 +237,14 @@ h1 {
     margin-right: auto;
   }
 
+  /* The header's width follows the window height, so in a low window the title's
+     column is narrow: size the one-line title by its column (cqi), not the window. */
+  .hero__title {
+    container-type: inline-size;
+  }
+
   h1 {
-    font-size: clamp(2.2rem, 3.5vw, 3.6rem);
+    font-size: min(clamp(2.2rem, 3.5vw, 3.6rem), 10cqi);
     white-space: nowrap;
   }
 

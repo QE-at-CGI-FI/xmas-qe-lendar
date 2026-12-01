@@ -107,24 +107,6 @@
       "url": "http://localhost:5173/?lang=en&now=2026-12-12T12:00:00",
       "violations": [
         {
-          "id": "aria-allowed-attr",
-          "impact": "critical",
-          "help": "Elements must only use supported ARIA attributes",
-          "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/aria-allowed-attr?application=playwright",
-          "wcag": [
-            "wcag2a",
-            "wcag412"
-          ],
-          "thirdParty": true,
-          "nodes": [
-            {
-              "target": "iframe .ytmVideoInfoVideoTitle",
-              "summary": "Fix all of the following:\n  ARIA attribute is not allowed: aria-level=\"2\"",
-              "html": "<a class=\"ytmVideoInfoVideoTitle\" aria-level=\"2\" href=\"https://www.youtube.com/watch?v=FoxvO1kL7Ig\"><span class=\"ytAttributedStringHost ytmVideoInfoLink ytAttributedStringWhiteSpaceNoWrap\" style=\"\">Gä"
-            }
-          ]
-        },
-        {
           "id": "aria-prohibited-attr",
           "impact": "serious",
           "help": "Elements must only use permitted ARIA attributes",
@@ -141,24 +123,6 @@
               "html": "<div class=\"html5-video-player ytp-hide-controls ytp-exp-bottom-control-flexbox ytp-modern-caption ytp-livebadge-color unstarted-mode ytp-small-mode\" tabindex=\"\" id=\"movie_player\" data-version=\"/s/pla"
             }
           ]
-        },
-        {
-          "id": "button-name",
-          "impact": "critical",
-          "help": "Buttons must have discernible text",
-          "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/button-name?application=playwright",
-          "wcag": [
-            "wcag2a",
-            "wcag412"
-          ],
-          "thirdParty": true,
-          "nodes": [
-            {
-              "target": "iframe .ytmVideoInfoChannelAvatar",
-              "summary": "Fix any of the following:\n  Element does not have inner text that is visible to screen readers\n  aria-label attribute does not exist or is empty\n  aria-labelledby attribute does not exist, references elements that do not exist or references elements that are empty\n  Element has no title attribute\n  Element does not have an implicit (wrapped) <label>\n  Element does not have an explicit <label>\n  Element's default semantics were not overridden with role=\"none\" or role=\"presentation\"",
-              "html": "<button class=\"ytmVideoInfoLink ytmVideoInfoChannelAvatar\"><img class=\"ytCoreImageHost ytmVideoInfoChannelLogo ytCoreImageFillParentHeight ytCoreImageFillParentWidth ytCoreImageContentModeScaleAspectF"
-            }
-          ]
         }
       ],
       "incomplete": [
@@ -173,7 +137,7 @@
           "nodes": 1
         }
       ],
-      "passes": 52,
+      "passes": 51,
       "consoleErrors": []
     },
     {
