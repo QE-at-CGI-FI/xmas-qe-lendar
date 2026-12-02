@@ -10,7 +10,8 @@
     "test": "vitest run",
     "release": "node scripts/release.mjs",
     "social": "node scripts/social/build.mjs",
-    "a11y": "node scripts/a11y/audit.mjs"
+    "a11y": "node scripts/a11y/audit.mjs",
+    "mutation": "stryker run"
   },
   "dependencies": {
     "marked": "^18.3.0",
@@ -19,6 +20,8 @@
   },
   "devDependencies": {
     "@axe-core/playwright": "^4.14.1",
+    "@stryker-mutator/core": "^10.1.1",
+    "@stryker-mutator/vitest-runner": "^10.1.1",
     "@types/react": "^19.3.3",
     "@types/react-dom": "^19.3.0",
     "@vitejs/plugin-react": "^6.3.0",

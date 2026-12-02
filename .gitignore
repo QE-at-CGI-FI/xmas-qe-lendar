@@ -4,3 +4,7 @@ dist/
 
 # Unreleased calendar content stays local until its release day
 upcoming/
+
+# Mutation testing (npm run mutation)
+reports/
+.stryker-tmp/

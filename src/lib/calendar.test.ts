@@ -51,6 +51,21 @@ describe("today's door", () => {
     expect(todaysDoor(at('2026-12-28T10:00:00Z'))).toBeNull();
     expect(todaysDoor(at('2027-01-01T10:00:00Z'))).toBe(25);
   });
+
+  it('is door 24 all through Christmas Eve, and nothing the day after', () => {
+    expect(todaysDoor(at('2026-12-24T21:59:59Z'))).toBe(24);
+    expect(todaysDoor(at('2026-12-24T22:00:00Z'))).toBeNull();
+  });
+
+  it('is empty before the calendar starts and outside this season', () => {
+    expect(todaysDoor(at('2026-11-15T12:00:00Z'))).toBeNull();
+    expect(todaysDoor(at('2026-11-30T12:00:00Z'))).toBeNull();
+    expect(todaysDoor(at('2025-12-12T12:00:00Z'))).toBeNull();
+    expect(todaysDoor(at('2027-12-12T12:00:00Z'))).toBeNull();
+    expect(todaysDoor(at('2027-01-02T12:00:00Z'))).toBeNull();
+    expect(todaysDoor(at('2027-02-01T12:00:00Z'))).toBeNull();
+    expect(todaysDoor(at('2028-01-01T12:00:00Z'))).toBeNull();
+  });
 });
 
 describe('next unlock countdown', () => {
@@ -58,12 +73,23 @@ describe('next unlock countdown', () => {
     expect(nextUnlock(at('2026-12-26T10:00:00Z'))).toEqual({ door: 25, at: at('2026-12-31T22:00:00Z') });
     expect(nextUnlock(at('2027-01-01T10:00:00Z'))).toBeNull();
   });
+
+  it('moves on to the next door at the very moment a door opens', () => {
+    expect(nextUnlock(at('2026-12-02T22:00:00Z'))).toEqual({ door: 4, at: at('2026-12-03T22:00:00Z') });
+  });
 });
 
 describe('Finnish time conversion', () => {
   it('uses summer time (EEST, UTC+3) in summer and winter time (EET, UTC+2) in winter', () => {
     expect(finnishTime(2026, 7, 1)).toBe(at('2026-06-30T21:00:00Z'));
     expect(finnishTime(2026, 12, 1)).toBe(at('2026-11-30T22:00:00Z'));
+  });
+
+  it('stays right in the hours before the clocks change', () => {
+    // Summer time starts at 04:00 on 29 March 2026; the evening before is still UTC+2.
+    expect(finnishTime(2026, 3, 28, 23)).toBe(at('2026-03-28T21:00:00Z'));
+    // Summer time ends at 04:00 on 25 October 2026; the evening before is still UTC+3.
+    expect(finnishTime(2026, 10, 24, 23)).toBe(at('2026-10-24T20:00:00Z'));
   });
 
   it('reads preview times without an offset as Finnish wall-clock time', () => {
