@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from 'react';
 import { ADVENT_ORDER, NEW_YEAR_DOOR, SEASON_YEAR, isUnlocked, todaysDoor, unlockedDoors } from './lib/calendar';
 import { pickVersion, releasedDoors, type ContentMap } from './lib/content';
 import { useNow, useOpenedDoors } from './lib/hooks';
+import { useAutoUpdate } from './lib/update';
 import { I18nContext, useLangState } from './lib/i18n';
 import { Countdown } from './components/Countdown';
 import { Door } from './components/Door';
@@ -49,6 +50,10 @@ export default function App() {
     const id = window.setTimeout(() => setJustUnlocked(new Set()), JUST_UNLOCKED_MS);
     return () => window.clearTimeout(id);
   }, [unlockedCount]);
+
+  // Pick up newly published doors without a manual refresh.
+  const waitingForContent = unlockedDoors(now).some((door) => !contents[door]);
+  useAutoUpdate(waitingForContent && !showingDrafts, openDoor !== null || showContributors || egg.playing);
 
   const today = todaysDoor(now);
 
