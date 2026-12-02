@@ -41,13 +41,15 @@ export function parseDoor(door: number, lang: Lang, raw: string, assetBase: stri
   };
 }
 
-const LANG_SUFFIX = `(?:\\.(${ALL_LANGS.join('|')}))?\\.md$`;
-
-/** Reads `12.md` / `12.fi.md`-style names (or `index.md` / `index.fi.md` inside a door folder). */
+/**
+ * Reads `12.md` / `12.fi.md`-style names (or `index.md` / `index.fi.md` inside a door folder).
+ * A language we don't have (`12.de.md`) is not a door file, so it can't replace the English original.
+ */
 export function fileLang(path: string): Lang | null {
-  const m = path.match(new RegExp(LANG_SUFFIX));
+  const m = path.match(/\/[^/.]+(?:\.([^/.]+))?\.md$/);
   if (!m) return null;
-  return (m[1] as Lang | undefined) ?? DEFAULT_LANG;
+  if (m[1] === undefined) return DEFAULT_LANG;
+  return (ALL_LANGS as readonly string[]).includes(m[1]) ? (m[1] as Lang) : null;
 }
 
 /** The viewer's language if the door has it, then its fallback (Savo → Finnish), then the English original. */
@@ -57,22 +59,30 @@ export function pickVersion(versions: DoorVersions | undefined, lang: Lang): Doo
   return versions[lang] ?? (fallback && versions[fallback]) ?? versions[DEFAULT_LANG] ?? Object.values(versions)[0];
 }
 
-/** Released doors: src/content/days/NN[.lang].md, with their files in public/days/NN/. */
-function loadReleased(): ContentMap {
-  const files = import.meta.glob('../content/days/*.md', {
-    query: '?raw',
-    import: 'default',
-    eager: true,
-  }) as Record<string, string>;
+/**
+ * Collects doors from markdown files keyed by path. `doorFolder` picks the
+ * door number, as written in the path, from each path (group 1); files it
+ * doesn't match are skipped. `assetBase` gives the URL of that door's files.
+ */
+export function collectDoors(
+  files: Record<string, string>,
+  doorFolder: RegExp,
+  assetBase: (folder: string) => string,
+): ContentMap {
   const doors: ContentMap = {};
   for (const [path, raw] of Object.entries(files)) {
-    const door = Number(path.match(/\/(\d+)(?:\.[a-z]+)?\.md$/)?.[1]);
+    const folder = path.match(doorFolder)?.[1];
+    const door = Number(folder);
     const lang = fileLang(path);
-    if (!door || !lang) continue;
-    const pad = String(door).padStart(2, '0');
-    (doors[door] ??= {})[lang] = parseDoor(door, lang, raw, `${import.meta.env.BASE_URL}days/${pad}/`);
+    if (!folder || !door || !lang) continue;
+    (doors[door] ??= {})[lang] = parseDoor(door, lang, raw, assetBase(folder));
   }
   return doors;
 }
 
-export const releasedDoors = loadReleased();
+/** Released doors: src/content/days/NN[.lang].md, with their files in public/days/NN/. */
+export const releasedDoors = collectDoors(
+  import.meta.glob('../content/days/*.md', { query: '?raw', import: 'default', eager: true }) as Record<string, string>,
+  /\/(\d+)(?:\.[a-z]+)?\.md$/,
+  (folder) => `${import.meta.env.BASE_URL}days/${folder.padStart(2, '0')}/`,
+);

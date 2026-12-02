@@ -56,7 +56,8 @@ The calendar speaks Finnish, English, Swedish and French: the languages of our t
 ```sh
 npm install
 npm run dev                     # http://localhost:5173
-npm test                        # unlock-time tests
+npm test                        # all tests: logic in node, components and hooks in jsdom
+npm run mutation                # mutation testing with Stryker: would the tests notice a bug?
 npm run release -- 12           # release door 12 by hand, then commit & push
 npm run release -- --due        # what the evening pipeline runs: every finished door that's due
 ```

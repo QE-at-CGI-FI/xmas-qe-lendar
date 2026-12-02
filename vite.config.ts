@@ -7,6 +7,8 @@ export default defineConfig({
   base: './',
   plugins: [react()],
   test: {
+    // Pure logic runs in node; files that need a browser say `// @vitest-environment jsdom`.
     environment: 'node',
+    setupFiles: ['src/test/setup.ts'],
   },
 });

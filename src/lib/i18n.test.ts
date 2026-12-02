@@ -41,6 +41,8 @@ describe('translations', () => {
     expect(doorDate(12, 'sv')).toBe('12 december');
     expect(doorDate(12, 'fr')).toBe('12 décembre');
     expect(doorDate(1, 'fr')).toBe('1er décembre');
+    expect(doorDate(11, 'fr')).toBe('11 décembre');
+    expect(doorDate(21, 'fr')).toBe('21 décembre');
     expect(doorDate(25, 'fr')).toBe('1er janvier 2027');
     expect(doorDate(25, 'fi')).toBe('1. tammikuuta 2027');
   });

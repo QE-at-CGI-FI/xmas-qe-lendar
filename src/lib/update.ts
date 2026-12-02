@@ -21,6 +21,11 @@ export function moduleScriptSrc(html: string): string | null {
   return null;
 }
 
+/** Reloading the page, kept behind an object so tests can watch it. */
+export const page = {
+  reload: () => window.location.reload(),
+};
+
 /** Checks often while a door is open on the clock but its text hasn't reached this page. */
 const WAITING_MS = 2 * 60 * 1000;
 /** Otherwise checks now and then, which also brings in fixes to released doors. */
@@ -50,7 +55,7 @@ export function useAutoUpdate(waiting: boolean, busy: boolean): void {
 
   // Reload as soon as nothing is open any more.
   useEffect(() => {
-    if (!busy && updateReady.current) window.location.reload();
+    if (!busy && updateReady.current) page.reload();
   }, [busy]);
 
   useEffect(() => {
@@ -63,7 +68,7 @@ export function useAutoUpdate(waiting: boolean, busy: boolean): void {
       if (updateReady.current || document.visibilityState !== 'visible') return;
       if (!(await newerVersionPublished(current)) || cancelled) return;
       updateReady.current = true;
-      if (!busyRef.current) window.location.reload();
+      if (!busyRef.current) page.reload();
     };
     const onVisible = () => {
       if (document.visibilityState === 'visible') void check();

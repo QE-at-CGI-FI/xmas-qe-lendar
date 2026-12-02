@@ -15,6 +15,10 @@ describe('moduleScriptSrc', () => {
     expect(moduleScriptSrc(`<script src='/a.js' type='module'></script>`)).toBe('/a.js');
   });
 
+  it('skips module scripts without a file of their own', () => {
+    expect(moduleScriptSrc('<script type="module">inline()</script><script type="module" src="/b.js"></script>')).toBe('/b.js');
+  });
+
   it('returns null when there is no module script', () => {
     expect(moduleScriptSrc('<p>Not found</p><script src="/legacy.js"></script>')).toBeNull();
   });

@@ -25,7 +25,8 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { NEW_YEAR_DOOR, parseFinnishDateTime, unlockTime } from '../src/lib/calendar.ts';
 
-const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
+// RELEASE_ROOT lets the tests run the release in a scratch folder.
+const root = process.env.RELEASE_ROOT ?? path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const args = process.argv.slice(2);
 const option = (name) => args.find((a) => a.startsWith(`--${name}=`))?.split('=')[1];
 const TEXT_FILE = /^index(?:\.(fi|en|sv|fr|savo))?\.md$/;

@@ -37,7 +37,7 @@ describe('door unlocking at Finnish midnight', () => {
 
   it('rejects doors that do not exist', () => {
     expect(() => isUnlocked(0, Date.now())).toThrow(RangeError);
-    expect(() => isUnlocked(26, Date.now())).toThrow(RangeError);
+    expect(() => isUnlocked(26, Date.now())).toThrow(new RangeError('No such door: 26'));
   });
 });
 
@@ -97,6 +97,18 @@ describe('Finnish time conversion', () => {
     expect(parseFinnishDateTime('2026-12-12')).toBe(at('2026-12-11T22:00:00Z'));
     expect(parseFinnishDateTime('2026-12-12T00:00Z')).toBe(at('2026-12-12T00:00:00Z'));
     expect(parseFinnishDateTime('tomorrow')).toBeNull();
+  });
+
+  it('reads preview times with seconds, a space, or an explicit offset', () => {
+    expect(parseFinnishDateTime('2026-12-12 23:59:30')).toBe(at('2026-12-12T21:59:30Z'));
+    expect(parseFinnishDateTime('2026-12-12T00:00+02:00')).toBe(at('2026-12-11T22:00:00Z'));
+    expect(parseFinnishDateTime('2026-12-12T00:00-0500')).toBe(at('2026-12-12T05:00:00Z'));
+    expect(parseFinnishDateTime('2026-12-12T00:00+0x:00')).toBeNull();
+    expect(parseFinnishDateTime('2026-12-12T00:00 02:00')).toBeNull();
+    expect(parseFinnishDateTime('2026-12-12T00:00+02:00 later')).toBeNull();
+    expect(parseFinnishDateTime('on 2026-12-12')).toBeNull();
+    expect(parseFinnishDateTime('2026-12-12 at noon')).toBeNull();
+    expect(parseFinnishDateTime('2026-12-12T00:00:5x')).toBeNull();
   });
 });
 
