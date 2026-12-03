@@ -876,6 +876,11 @@ h1 {
   text-align: left;
 }
 
+.prose td {
+  /* Keeps the screen-reader text of a cell inside the cell */
+  position: relative;
+}
+
 .prose td:last-child {
   letter-spacing: 0.1em;
   white-space: nowrap;
