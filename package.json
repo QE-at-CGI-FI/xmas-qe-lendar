@@ -11,7 +11,9 @@
     "release": "node scripts/release.mjs",
     "social": "node scripts/social/build.mjs",
     "a11y": "node scripts/a11y/audit.mjs",
-    "mutation": "stryker run"
+    "mutation": "stryker run",
+    "bombadil": "bombadil browser test --headless --time-limit 5m --output-path bombadil/traces/calendar.bin --output-path-overwrite https://qe-at-cgi-fi.github.io/xmas-qe-lendar/ bombadil/calendar.spec.ts",
+    "bombadil:storage": "bombadil browser test --headless --time-limit 2m --output-path bombadil/traces/storage.bin --output-path-overwrite https://qe-at-cgi-fi.github.io/xmas-qe-lendar/ bombadil/storage.spec.ts"
   },
   "dependencies": {
     "marked": "^18.3.0",
@@ -19,6 +21,7 @@
     "react-dom": "^19.3.1"
   },
   "devDependencies": {
+    "@antithesishq/bombadil": "^0.8.1",
     "@axe-core/playwright": "^4.14.1",
     "@stryker-mutator/core": "^10.1.1",
     "@stryker-mutator/vitest-runner": "^10.1.1",

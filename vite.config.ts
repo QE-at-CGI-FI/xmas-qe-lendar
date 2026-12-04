@@ -10,5 +10,7 @@ export default defineConfig({
     // Pure logic runs in node; files that need a browser say `// @vitest-environment jsdom`.
     environment: 'node',
     setupFiles: ['src/test/setup.ts'],
+    // Bombadil specs run in the Bombadil runner (npm run bombadil), not in vitest.
+    exclude: ['**/node_modules/**', 'bombadil/**', 'upcoming/**'],
   },
 });

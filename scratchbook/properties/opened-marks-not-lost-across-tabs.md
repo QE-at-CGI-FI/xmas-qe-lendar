@@ -26,3 +26,8 @@
 - Found: mekanismi on yksiselitteinen. Ei uudelleenlukua eikä mergeä.
 - Not found: selainajoa.
 - Conclusion: `(partial: …)`. Toisto vaatii kaksi Playwright-sivua samassa kontekstissa.
+
+**2026-12-04, uudelleentutkinta Bombadililla (hostattu versio, Chrome headless):**
+- Examined: `bombadil/calendar.spec.ts`, ominaisuus `openedMarksNotLostAcrossTabs`. "Toinen välilehti" on saman originin iframe (`openDoorInOtherTab`), joka jakaa `localStorage`n.
+- Found: rike toistui 90 s:n ajossa (1 kpl) ja 5 min:n ajossa (2 kpl). Polku: pääsivu avaa luukun 4 → `[4]`, toinen välilehti avaa luukun 1 → `[4,1]`, pääsivu avaa luukun 3 → `[4,3]`. Luukku 1 katoaa.
+- Conclusion: **vahvistettu vika**, kysymys suljettu. Toisto: `npm run bombadil`.

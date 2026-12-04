@@ -242,7 +242,7 @@ on 600 s. Auki oleva sivu kyselee `index.html`:ää ja lataa itsensä uudelleen.
 
 **Open Questions:**
 
-- Ilmeneekö kilpatilanne oikeassa selaimessa? `(partial: mekanismi vahvistettu julkaistusta bundlesta: luku vain mountissa, kirjoitus muistin Setistä, ei storage-kuuntelijaa. Ei toistettu selaimessa)`
+- None (vahvistettu 2026-12-04 Bombadil-ajolla hostattua versiota vastaan, ks. todistetiedoston Investigation Log)
 
 ### opened-mark-only-after-content-shown — Merkintä vain, kun sisältö on näytetty
 

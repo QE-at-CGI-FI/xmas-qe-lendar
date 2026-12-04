@@ -10,3 +10,5 @@ reports/
 .stryker-tmp/
 
 .github/skills/
+# Bombadil traces (npm run bombadil)
+bombadil/traces/
