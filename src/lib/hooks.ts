@@ -25,27 +25,51 @@ export function useNow(): number {
 
 const OPENED_KEY = 'xmas-qe-lendar:opened';
 
-/** Doors this viewer has already opened. Kept in this browser only. */
+/** The doors stored in this browser, by any tab. Anything unreadable counts as none. */
+function readStoredDoors(): number[] {
+  try {
+    const value: unknown = JSON.parse(localStorage.getItem(OPENED_KEY) ?? '[]');
+    return Array.isArray(value) ? value.filter((door): door is number => typeof door === 'number') : [];
+  } catch {
+    return [];
+  }
+}
+
+/** `doors` plus whatever `more` adds, or `doors` itself when nothing is new. */
+function withDoors(doors: Set<number>, more: Iterable<number>): Set<number> {
+  const next = new Set([...doors, ...more]);
+  return next.size === doors.size ? doors : next;
+}
+
+/**
+ * Doors this viewer has already opened. Kept in this browser only, and shared
+ * by all its tabs: opening a door merges with what other tabs have stored
+ * instead of writing over it, and doors opened in another tab show up here too.
+ */
 export function useOpenedDoors(): [Set<number>, (door: number) => void] {
-  const [opened, setOpened] = useState<Set<number>>(() => {
-    try {
-      return new Set(JSON.parse(localStorage.getItem(OPENED_KEY) ?? '[]') as number[]);
-    } catch {
-      return new Set();
-    }
-  });
+  const [opened, setOpened] = useState<Set<number>>(() => new Set(readStoredDoors()));
 
   const markOpened = useCallback((door: number) => {
     setOpened((prev) => {
-      if (prev.has(door)) return prev;
-      const next = new Set(prev).add(door);
-      try {
-        localStorage.setItem(OPENED_KEY, JSON.stringify([...next]));
-      } catch {
-        /* private mode or blocked storage: just don't remember */
+      const stored = readStoredDoors();
+      const next = withDoors(new Set(stored), [...prev, door]);
+      if (next.size !== stored.length) {
+        try {
+          localStorage.setItem(OPENED_KEY, JSON.stringify([...next]));
+        } catch {
+          /* private mode or blocked storage: just don't remember */
+        }
       }
-      return next;
+      return withDoors(prev, next);
     });
+  }, []);
+
+  useEffect(() => {
+    const onStorage = (event: StorageEvent) => {
+      if (event.key === OPENED_KEY) setOpened((prev) => withDoors(prev, readStoredDoors()));
+    };
+    window.addEventListener('storage', onStorage);
+    return () => window.removeEventListener('storage', onStorage);
   }, []);
 
   return [opened, markOpened];

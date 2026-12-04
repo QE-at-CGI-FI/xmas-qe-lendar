@@ -77,6 +77,48 @@ describe('opened doors', () => {
     expect(setItem).not.toHaveBeenCalled();
   });
 
+  // Found by Bombadil (bombadil/calendar.spec.ts, openedMarksNotLostAcrossTabs):
+  // a tab wrote its own memory over a door opened in another tab.
+  it('keep a door opened in another tab when this tab opens one', () => {
+    const { result } = renderHook(() => useOpenedDoors());
+    act(() => result.current[1](4));
+    localStorage.setItem(KEY, JSON.stringify([4, 1])); // the other tab opens door 1
+    act(() => result.current[1](3));
+    expect(JSON.parse(localStorage.getItem(KEY) ?? '')).toEqual([4, 1, 3]);
+    expect([...result.current[0]].sort()).toEqual([1, 3, 4]);
+  });
+
+  it('keep a door opened in another tab even when this tab already had its own door', () => {
+    const { result } = renderHook(() => useOpenedDoors());
+    act(() => result.current[1](2));
+    localStorage.setItem(KEY, JSON.stringify([2, 7])); // the other tab opens door 7
+    act(() => result.current[1](2)); // this tab opens door 2 again
+    expect(JSON.parse(localStorage.getItem(KEY) ?? '')).toEqual([2, 7]);
+    expect([...result.current[0]].sort()).toEqual([2, 7]);
+  });
+
+  it('show doors opened in another tab right away', () => {
+    const { result } = renderHook(() => useOpenedDoors());
+    localStorage.setItem(KEY, JSON.stringify([5]));
+    act(() => {
+      window.dispatchEvent(new StorageEvent('storage', { key: KEY }));
+    });
+    expect([...result.current[0]]).toEqual([5]);
+
+    const before = result.current[0];
+    act(() => {
+      window.dispatchEvent(new StorageEvent('storage', { key: 'something-else' }));
+    });
+    expect(result.current[0]).toBe(before);
+  });
+
+  it('ignore stored values that are not door numbers', () => {
+    localStorage.setItem(KEY, JSON.stringify(['3', 3, null]));
+    expect([...renderHook(() => useOpenedDoors()).result.current[0]]).toEqual([3]);
+    localStorage.setItem(KEY, '5');
+    expect(renderHook(() => useOpenedDoors()).result.current[0].size).toBe(0);
+  });
+
   it('start empty when the stored list is broken', () => {
     localStorage.setItem(KEY, '{oops');
     expect(renderHook(() => useOpenedDoors()).result.current[0].size).toBe(0);
