@@ -8,3 +8,5 @@ upcoming/
 # Mutation testing (npm run mutation)
 reports/
 .stryker-tmp/
+
+.github/skills/
