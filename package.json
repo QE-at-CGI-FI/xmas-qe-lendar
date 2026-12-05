@@ -8,6 +8,7 @@
     "build": "tsc --noEmit && vite build",
     "preview": "vite preview",
     "test": "vitest run",
+    "prepare": "git config core.hooksPath .githooks && (test -d upcoming/.git && git -C upcoming config core.hooksPath ../.githooks || true)",
     "release": "node scripts/release.mjs",
     "social": "node scripts/social/build.mjs",
     "a11y": "node scripts/a11y/audit.mjs",

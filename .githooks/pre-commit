@@ -1,0 +1,62 @@
+#!/bin/sh
+# Runs the tests and the accessibility audit on every commit, so they happen
+# because we commit, not because someone remembers. Installed by `npm install`
+# (the prepare script) for this repo and for the private upcoming/ repo.
+#
+#   In this repo:      unit tests + the full accessibility audit
+#   In upcoming/:      unit tests + an audit of the doors the commit changes,
+#                      in every language (nothing to audit, nothing to wait for)
+#
+# Skip once, when you really mean it: git commit --no-verify
+set -e
+
+[ -n "$CI" ] && exit 0
+
+ROOT="$(cd "$(dirname "$0")/.." && pwd)"
+REPO="$(git rev-parse --show-toplevel)"
+
+DOORS=""
+if [ "$REPO" != "$ROOT" ]; then
+  # Door folders 01..25 touched by this commit, as "6,7".
+  DOORS=$(git diff --cached --name-only --diff-filter=ACMR |
+    sed -n 's#^\([0-9][0-9]\)/.*#\1#p' | sort -u | sed 's/^0//' | paste -sd, -)
+fi
+
+cd "$ROOT"
+unset GIT_DIR GIT_INDEX_FILE GIT_WORK_TREE
+
+echo "🎄 pre-commit: unit tests"
+npx vitest run --silent >/tmp/xmas-pre-commit-tests.log 2>&1 || {
+  cat /tmp/xmas-pre-commit-tests.log
+  echo "❌ Tests failed. Commit stopped."
+  exit 1
+}
+
+if [ "$REPO" != "$ROOT" ] && [ -z "$DOORS" ]; then
+  echo "✅ No door content in this commit, so no accessibility audit."
+  exit 0
+fi
+
+# Its own server on its own port, next to any dev server you have running.
+PORT=5188
+npx vite --port "$PORT" --strictPort --bypass-lock --logLevel error >/tmp/xmas-pre-commit-vite.log 2>&1 &
+VITE=$!
+trap 'kill $VITE 2>/dev/null' EXIT
+UP=""
+for _ in $(seq 1 50); do
+  curl -s -o /dev/null "http://localhost:$PORT/" && UP=1 && break
+  sleep 0.2
+done
+if [ -z "$UP" ]; then
+  cat /tmp/xmas-pre-commit-vite.log
+  echo "❌ Could not start a server on port $PORT for the accessibility audit. Commit stopped."
+  exit 1
+fi
+
+if [ -n "$DOORS" ]; then
+  echo "♿ pre-commit: accessibility audit of door(s) $DOORS"
+  node scripts/a11y/audit.mjs "http://localhost:$PORT/" --doors "$DOORS" --out /tmp/xmas-pre-commit-a11y
+else
+  echo "♿ pre-commit: accessibility audit"
+  node scripts/a11y/audit.mjs "http://localhost:$PORT/" --out /tmp/xmas-pre-commit-a11y
+fi
