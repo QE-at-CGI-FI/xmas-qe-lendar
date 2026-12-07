@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 360" width="640" height="360" role="img" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif">
+<title>Montako kävijee sekunnissa yks läppäri jaksaa palvella</title>
+<rect width="640" height="360" rx="16" fill="#f7f5fc"/>
+<text x="24" y="34" font-size="17" font-weight="700" fill="#1e0a4c">Montako kävijee sekunnissa yks läppäri jaksaa palvella</text>
+<line x1="64" y1="300.0" x2="616" y2="300.0" stroke="#ddd6ee" stroke-width="1"/>
+<text x="56" y="304.0" font-size="12" fill="#5c5470" text-anchor="end">0</text>
+<line x1="64" y1="255.8" x2="616" y2="255.8" stroke="#ddd6ee" stroke-width="1"/>
+<text x="56" y="259.8" font-size="12" fill="#5c5470" text-anchor="end">250</text>
+<line x1="64" y1="211.5" x2="616" y2="211.5" stroke="#ddd6ee" stroke-width="1"/>
+<text x="56" y="215.5" font-size="12" fill="#5c5470" text-anchor="end">500</text>
+<line x1="64" y1="167.3" x2="616" y2="167.3" stroke="#ddd6ee" stroke-width="1"/>
+<text x="56" y="171.3" font-size="12" fill="#5c5470" text-anchor="end">750</text>
+<line x1="64" y1="123.1" x2="616" y2="123.1" stroke="#ddd6ee" stroke-width="1"/>
+<text x="56" y="127.1" font-size="12" fill="#5c5470" text-anchor="end">1 000</text>
+<line x1="64" y1="78.8" x2="616" y2="78.8" stroke="#ddd6ee" stroke-width="1"/>
+<text x="56" y="82.8" font-size="12" fill="#5c5470" text-anchor="end">1 250</text>
+<text x="64.0" y="320" font-size="12" fill="#5c5470" text-anchor="middle">0</text>
+<text x="170.2" y="320" font-size="12" fill="#5c5470" text-anchor="middle">250</text>
+<text x="276.3" y="320" font-size="12" fill="#5c5470" text-anchor="middle">500</text>
+<text x="382.5" y="320" font-size="12" fill="#5c5470" text-anchor="middle">750</text>
+<text x="488.6" y="320" font-size="12" fill="#5c5470" text-anchor="middle">1 000</text>
+<text x="594.8" y="320" font-size="12" fill="#5c5470" text-anchor="middle">1 250</text>
+<text x="340.0" y="342" font-size="12" fill="#1e0a4c" text-anchor="middle">uusia kävijöetä sekunnissa</text>
+<line x1="64.0" y1="300.0" x2="594.8" y2="78.8" stroke="#5c5470" stroke-width="1.5" stroke-dasharray="5 5"/>
+<text x="480.6" y="115.1" font-size="12" fill="#5c5470" text-anchor="end">jos kaekki pääsis sisään</text>
+<rect x="428.5" y="70" width="187.5" height="230" fill="#c4122f" opacity="0.08"/>
+<text x="608" y="290" font-size="12" font-weight="700" fill="#c4122f" text-anchor="end">yhteyvet aekakatkastaan</text>
+<polyline points="85.9,295.5 121.1,281.0 156.4,266.3 191.7,251.6 226.9,236.9 262.2,226.0 297.5,206.9 332.7,202.8 368.0,198.1 403.3,197.8 438.5,213.1 473.8,219.9 509.1,205.4 544.3,198.2 579.6,228.3" fill="none" stroke="#5236ab" stroke-width="3" stroke-linejoin="round"/>
+<circle cx="85.9" cy="295.5" r="4" fill="#5236ab" stroke="#fff" stroke-width="1.5"/>
+<circle cx="121.1" cy="281.0" r="4" fill="#5236ab" stroke="#fff" stroke-width="1.5"/>
+<circle cx="156.4" cy="266.3" r="4" fill="#5236ab" stroke="#fff" stroke-width="1.5"/>
+<circle cx="191.7" cy="251.6" r="4" fill="#5236ab" stroke="#fff" stroke-width="1.5"/>
+<circle cx="226.9" cy="236.9" r="4" fill="#5236ab" stroke="#fff" stroke-width="1.5"/>
+<circle cx="262.2" cy="226.0" r="4" fill="#5236ab" stroke="#fff" stroke-width="1.5"/>
+<circle cx="297.5" cy="206.9" r="4" fill="#5236ab" stroke="#fff" stroke-width="1.5"/>
+<circle cx="332.7" cy="202.8" r="4" fill="#5236ab" stroke="#fff" stroke-width="1.5"/>
+<circle cx="368.0" cy="198.1" r="4" fill="#5236ab" stroke="#fff" stroke-width="1.5"/>
+<circle cx="403.3" cy="197.8" r="4" fill="#5236ab" stroke="#fff" stroke-width="1.5"/>
+<circle cx="438.5" cy="213.1" r="4" fill="#c4122f" stroke="#fff" stroke-width="1.5"/>
+<circle cx="473.8" cy="219.9" r="4" fill="#c4122f" stroke="#fff" stroke-width="1.5"/>
+<circle cx="509.1" cy="205.4" r="4" fill="#c4122f" stroke="#fff" stroke-width="1.5"/>
+<circle cx="544.3" cy="198.2" r="4" fill="#c4122f" stroke="#fff" stroke-width="1.5"/>
+<circle cx="579.6" cy="228.3" r="4" fill="#c4122f" stroke="#fff" stroke-width="1.5"/>
+<line x1="64" y1="198.3" x2="616" y2="198.3" stroke="#5236ab" stroke-width="1" stroke-dasharray="2 4"/>
+<text x="608" y="190.3" font-size="13" font-weight="700" fill="#5236ab" text-anchor="end">katto: suunnilleen 575 sekunnissa</text>
+<text x="201.7" y="271.6" font-size="12" fill="#5236ab">palveltuja kävijöetä</text>
+</svg>
