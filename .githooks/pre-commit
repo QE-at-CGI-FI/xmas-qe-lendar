@@ -5,7 +5,8 @@
 #
 #   In this repo:      unit tests + the full accessibility audit
 #   In upcoming/:      unit tests + an audit of the doors the commit changes,
-#                      in every language (nothing to audit, nothing to wait for)
+#                      in every language (nothing to audit, nothing to wait for),
+#                      and no draw.io PNG text fallbacks in door pictures
 #
 # Skip once, when you really mean it: git commit --no-verify
 set -e
@@ -22,8 +23,23 @@ if [ "$REPO" != "$ROOT" ]; then
     sed -n 's#^\([0-9][0-9]\)/.*#\1#p' | sort -u | sed 's/^0//' | paste -sd, -)
 fi
 
+SVGS=""
+if [ "$REPO" != "$ROOT" ]; then
+  # Door pictures in this commit, as paths from here.
+  SVGS=$(git diff --cached --name-only --diff-filter=ACMR | grep '^[0-9][0-9]/.*\.svg$' | sed "s#^#$REPO/#" || true)
+fi
+
 cd "$ROOT"
 unset GIT_DIR GIT_INDEX_FILE GIT_WORK_TREE
+
+if [ -n "$SVGS" ]; then
+  echo "🖼️  pre-commit: no PNG copies of text in door pictures"
+  # shellcheck disable=SC2086
+  node scripts/svg/strip-text-fallbacks.mjs --check $SVGS || {
+    echo "❌ draw.io exported every label twice, once as a PNG. Commit stopped."
+    exit 1
+  }
+fi
 
 echo "🎄 pre-commit: unit tests"
 npx vitest run --silent >/tmp/xmas-pre-commit-tests.log 2>&1 || {

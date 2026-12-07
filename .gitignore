@@ -12,3 +12,5 @@ reports/
 .github/skills/
 # Bombadil traces (npm run bombadil)
 bombadil/traces/
+# k6 results (perf/), tens of MB of CSV
+perf/results/

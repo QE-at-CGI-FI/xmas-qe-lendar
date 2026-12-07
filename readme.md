@@ -43,6 +43,11 @@ draft: true         # remove when ready to release
 Markdown content. Images go in the same folder: ![Team](./team.jpg)
 ```
 
+Pictures drawn in draw.io: after exporting SVGs, run
+`node scripts/svg/strip-text-fallbacks.mjs upcoming/NN/*.svg`. draw.io saves every
+label twice, once as a PNG that browsers never show, and that can make up 95% of
+the file. The pre-commit hook stops door pictures that still have them.
+
 ### Languages
 
 The calendar speaks Finnish, English, Swedish and French: the languages of our team. On a first visit the calendar follows the browser's language, or English if that isn't one of ours. When viewers pick a language in the header, their browser remembers it, the same way as opened doors. A link like `?lang=fi` opens the calendar in that language.
