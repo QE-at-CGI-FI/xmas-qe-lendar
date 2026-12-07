@@ -2,7 +2,7 @@
 
     python3 perf/chart.py            # kirjoittaa upcoming/08/*.svg
 
-Lukee perf/results/midnight-hosted.csv ja perf/results/breakpoint-local.csv.gz
+Lukee perf/results/midnight-hosted.csv, midnight-hosted-after.csv ja breakpoint-local.csv.gz
 (k6 run --out csv=...). Tekstit ovat LABELS-sanakirjassa kielittäin.
 """
 
@@ -20,7 +20,7 @@ FONT = "system-ui, -apple-system, 'Segoe UI', sans-serif"
 
 LABELS = {
     'en': {
-        'm_title': 'Midnight from our own office line: 20 new visitors a second',
+        'm_title': 'Midnight from our remote office: 20 new visitors a second',
         'm_arrive': 'New visitors a second',
         'm_loading': 'Visitors still waiting for the page',
         'm_note': 'Our line is full at 22 MB/s',
@@ -32,12 +32,91 @@ LABELS = {
         'b_fail': 'connections time out',
         'b_ceiling': 'ceiling: about {n} a second',
         'b_x': 'new visitors arriving a second',
+        'c_title': 'The same midnight, before and after the lighter pictures',
+        'c_before': 'Before: 868 kB a visit',
+        'c_after': 'After: 321 kB a visit',
+        'c_y': 'visitors still waiting for the page',
+    },
+    'fi': {
+        'm_title': 'Keskiyö etäkonttorilta: 20 uutta kävijää sekunnissa',
+        'm_arrive': 'Uusia kävijöitä sekunnissa',
+        'm_loading': 'Sivua yhä odottavia kävijöitä',
+        'm_note': 'Linjamme on täynnä: 22 Mt/s',
+        'm_slowest': 'hitain kuva: {s} s',
+        'm_x': '{s} s',
+        'b_title': 'Montako kävijää sekunnissa yksi läppäri palvelee',
+        'b_demand': 'jos kaikki pääsisivät sisään',
+        'b_served': 'palveltuja kävijöitä',
+        'b_fail': 'yhteydet aikakatkaistaan',
+        'b_ceiling': 'katto: noin {n} sekunnissa',
+        'b_x': 'uusia kävijöitä sekunnissa',
+        'c_title': 'Sama keskiyö ennen kevyempiä kuvia ja niiden jälkeen',
+        'c_before': 'Ennen: 868 kt käynti',
+        'c_after': 'Jälkeen: 321 kt käynti',
+        'c_y': 'sivua yhä odottavia kävijöitä',
+    },
+    'savo': {
+        'm_title': 'Keskiyö etäkonttorilta: 20 uutta kävijee sekunnissa',
+        'm_arrive': 'Uusia kävijöetä sekunnissa',
+        'm_loading': 'Sivuva yhä oottavia kävijöetä',
+        'm_note': 'Linja on täännä: 22 Mt/s',
+        'm_slowest': 'hitain kuva: {s} s',
+        'm_x': '{s} s',
+        'b_title': 'Montako kävijee sekunnissa yks läppäri jaksaa palvella',
+        'b_demand': 'jos kaekki pääsis sisään',
+        'b_served': 'palveltuja kävijöetä',
+        'b_fail': 'yhteyvet aekakatkastaan',
+        'b_ceiling': 'katto: suunnilleen {n} sekunnissa',
+        'b_x': 'uusia kävijöetä sekunnissa',
+        'c_title': 'Sama keskiyö ennen keviämpiä kuvia ja niitten jäläkeen',
+        'c_before': 'Ennen: 868 kt käönti',
+        'c_after': 'Jäläkeen: 321 kt käönti',
+        'c_y': 'sivuva yhä oottavia kävijöetä',
+    },
+    'sv': {
+        'm_title': 'Midnatt från vårt distanskontor: 20 nya besökare i sekunden',
+        'm_arrive': 'Nya besökare i sekunden',
+        'm_loading': 'Besökare som ännu väntar på sidan',
+        'm_note': 'Vår linje är full vid 22 MB/s',
+        'm_slowest': 'långsammaste bilden: {s} s',
+        'm_x': '{s} s',
+        'b_title': 'Hur många besökare i sekunden en bärbar dator klarar',
+        'b_demand': 'om alla kom in',
+        'b_served': 'betjänade besökare',
+        'b_fail': 'anslutningar får timeout',
+        'b_ceiling': 'tak: cirka {n} i sekunden',
+        'b_x': 'nya besökare i sekunden',
+        'c_title': 'Samma midnatt, före och efter de lättare bilderna',
+        'c_before': 'Före: 868 kB per besök',
+        'c_after': 'Efter: 321 kB per besök',
+        'c_y': 'besökare som ännu väntar på sidan',
+    },
+    'fr': {
+        'm_title': 'Minuit en télétravail : 20 nouveaux visiteurs par seconde',
+        'm_arrive': 'Nouveaux visiteurs par seconde',
+        'm_loading': 'Visiteurs qui attendent encore la page',
+        'm_note': 'Notre ligne est pleine à 22 Mo/s',
+        'm_slowest': 'image la plus lente : {s} s',
+        'm_x': '{s} s',
+        'b_title': 'Combien de visiteurs par seconde un portable peut servir',
+        'b_demand': 'si tout le monde entrait',
+        'b_served': 'visiteurs servis',
+        'b_fail': 'les connexions expirent',
+        'b_ceiling': 'plafond : environ {n} par seconde',
+        'b_x': 'nouveaux visiteurs par seconde',
+        'c_title': 'Le même minuit, avant et après des images plus légères',
+        'c_before': 'Avant : 868 ko par visite',
+        'c_after': 'Après : 321 ko par visite',
+        'c_y': 'visiteurs qui attendent encore la page',
     },
 }
 
+LANG = 'en'
+
 
 def fmt(n):
-    return f'{n:,}'
+    """Tuhaterotin kielen tapaan: 1,250 / 1 250."""
+    return f'{n:,}' if LANG == 'en' else f'{n:,}'.replace(',', '\u202f' if LANG == 'fr' else '\u00a0')
 
 
 def svg_open(title, w=640, h=360):
@@ -57,12 +136,19 @@ def per_second(rows, t0):
     return sec
 
 
-def midnight(lang):
-    t = LABELS[lang]
-    rows = list(csv.DictReader(open(os.path.join(RESULTS, 'midnight-hosted.csv'))))
+def load_midnight(name):
+    rows = list(csv.DictReader(open(os.path.join(RESULTS, name))))
     t0 = min(int(r['timestamp']) for r in rows)
     sec = per_second(rows, t0)
     end = max(sec)
+    loading = [max([float(r['metric_value']) for r in sec[s]['vus']] or [0]) for s in range(end + 1)]
+    slowest = max(float(r['metric_value']) for r in rows if r['metric_name'] == 'http_req_duration') / 1000
+    return end, loading, slowest
+
+
+def midnight(lang):
+    t = LABELS[lang]
+    end, loading, slowest = load_midnight('midnight-hosted.csv')
     # Suunniteltu tulijoiden määrä midnight.js:n vaiheista (PEAK=20, QUIET=1).
     stages = [(0, 1), (20, 1), (22, 20), (37, 20), (57, 1), (67, 1)]
 
@@ -73,8 +159,6 @@ def midnight(lang):
         return 0
 
     arrive = [planned(s + 0.5) for s in range(end + 1)]
-    loading = [max([float(r['metric_value']) for r in sec[s]['vus']] or [0]) for s in range(end + 1)]
-    slowest = max(float(r['metric_value']) for r in rows if r['metric_name'] == 'http_req_duration') / 1000
 
     x0, x1, y0, y1 = 64, 616, 316, 70
     ymax = 140
@@ -94,7 +178,7 @@ def midnight(lang):
     out.append(f'<polyline points="{pts}" fill="none" stroke="{RED}" stroke-width="3" stroke-linejoin="round"/>')
     peak = max(range(end + 1), key=lambda s: loading[s])
     out.append(f'<text x="{X(peak) + 10:.1f}" y="{Y(loading[peak]) + 4:.1f}" font-size="13" font-weight="700" fill="{RED}">{int(loading[peak])}</text>')
-    out.append(f'<text x="{X(peak) - 12:.1f}" y="{Y(loading[peak]) + 4:.1f}" font-size="12" fill="{INK}" text-anchor="end">{t["m_note"]}</text>')
+    out.append(f'<text x="{X(peak) - 22:.1f}" y="{Y(loading[peak]) + 4:.1f}" font-size="12" fill="{INK}" text-anchor="end">{t["m_note"]}</text>')
     out.append(f'<text x="{x1}" y="{Y(70):.1f}" font-size="12" fill="{INK}" text-anchor="end">{t["m_slowest"].format(s=round(slowest))}</text>')
     # selite
     out.append(f'<rect x="{x0}" y="50" width="14" height="10" fill="{LAVENDER}"/>')
@@ -156,10 +240,38 @@ def breakpoint(lang):
     return '\n'.join(out) + '\n'
 
 
+def compare(lang):
+    """Sama keskiyö ennen ja jälkeen PNG-varakuvien poiston: sivua odottavat kävijät."""
+    t = LABELS[lang]
+    runs = [load_midnight('midnight-hosted.csv'), load_midnight('midnight-hosted-after.csv')]
+    end = max(r[0] for r in runs)
+    x0, x1, y0, y1 = 64, 616, 316, 78
+    ymax = 140
+    X = lambda s: x0 + (x1 - x0) * s / end
+    Y = lambda v: y0 - (y0 - y1) * v / ymax
+    out = svg_open(t['c_title'])
+    for v in range(0, ymax + 1, 20):
+        out.append(f'<line x1="{x0}" y1="{Y(v):.1f}" x2="{x1}" y2="{Y(v):.1f}" stroke="{GRID}" stroke-width="1"/>')
+        out.append(f'<text x="{x0 - 8}" y="{Y(v) + 4:.1f}" font-size="12" fill="{MUTED}" text-anchor="end">{v}</text>')
+    for s in range(0, end + 1, 10):
+        out.append(f'<text x="{X(s):.1f}" y="{y0 + 20}" font-size="12" fill="{MUTED}" text-anchor="middle">{t["m_x"].format(s=s)}</text>')
+    out.append(f'<text x="{x0}" y="{y1 - 10}" font-size="12" fill="{INK}">{t["c_y"]}</text>')
+    for (e, loading, _), colour, key in zip(runs, (RED, PURPLE), ('c_before', 'c_after')):
+        pts = ' '.join(f'{X(s):.1f},{Y(v):.1f}' for s, v in enumerate(loading))
+        out.append(f'<polyline points="{pts}" fill="none" stroke="{colour}" stroke-width="3" stroke-linejoin="round"/>')
+        peak = max(range(len(loading)), key=lambda s: loading[s])
+        out.append(f'<circle cx="{X(peak):.1f}" cy="{Y(loading[peak]):.1f}" r="4" fill="{colour}" stroke="#fff" stroke-width="1.5"/>')
+        out.append(f'<text x="{X(peak) + 10:.1f}" y="{Y(loading[peak]) + 5:.1f}" font-size="13" font-weight="700" fill="{colour}">{int(loading[peak])}</text>')
+        out.append(f'<text x="{X(peak) + 10:.1f}" y="{Y(loading[peak]) - 12:.1f}" font-size="12" fill="{colour}">{t[key]}</text>')
+    out.append('</svg>')
+    return '\n'.join(out) + '\n'
+
+
 if __name__ == '__main__':
     for lang in LABELS:
+        LANG = lang
         suffix = '' if lang == 'en' else f'.{lang}'
-        for name, draw in (('midnight-hosted', midnight), ('breakpoint-local', breakpoint)):
+        for name, draw in (('midnight-hosted', midnight), ('breakpoint-local', breakpoint), ('midnight-compare', compare)):
             path = os.path.join(OUT, f'{name}{suffix}.svg')
             open(path, 'w').write(draw(lang))
             print(path)

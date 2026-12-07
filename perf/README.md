@@ -28,7 +28,7 @@ paikallisesti.
 
 ## Huomioita
 
-- Julkaistua sivua vastaan oma verkkoyhteys (n. 175 Mbit/s) täyttyy jo 20
+- Julkaistua sivua vastaan etäkonttorin verkkoyhteys (n. 175 Mbit/s) täyttyy jo 20
   kävijällä sekunnissa. Silloin mitataan omaa linjaa, ei GitHubia.
 - Paikallisesti k6 ja `vite preview` jakavat saman koneen. Murtumispiste on
   koneen raja, ei minkään oikean palvelimen.
@@ -43,6 +43,7 @@ paikallisesti.
 | Savu, paikallinen | 30 | 270 | 0 | 2,3 ms | 7,7 ms |
 | Savu, julkaistu | 25 | 225 | 0 | 128 ms | 187 ms |
 | Keskiyö 20/s, julkaistu | 446 | 4 014 | 0 | 1,1 s | 6,9 s (hitain 42 s) |
+| Keskiyö 20/s, julkaistu, kevyet kuvat | 546 | 4 914 | 0 | 340 ms | 451 ms (hitain 16 s) |
 | Keskiyö 300/s, paikallinen | 8 414 | 75 726 | 0 | 1,4 ms | 2,3 ms |
 | Murtumispiste, paikallinen | 31 719 | 268 369 | 2 715 | 140 ms | 476 ms |
 
@@ -50,4 +51,5 @@ Murtumispisteen katto noin 575 kävijää (5 300 pyyntöä) sekunnissa.
 
 Luukkujen 6 ja 7 draw.io-kuvista poistettiin PNG-tekstivarakuvat
 (`scripts/svg/strip-text-fallbacks.mjs`): käynti luukulla 7 kevenee 868 kt → 321 kt
-(pakattuna, laskettu, ei vielä mitattu julkaistua sivua vastaan).
+(pakattuna). Uusintamittaus samalta etäkonttorilta samalla 20/s piikillä: kaikkien
+pyyntöjen p95 6,9 s → 0,45 s, jonossa enimmillään 130 → 34 kävijää.
